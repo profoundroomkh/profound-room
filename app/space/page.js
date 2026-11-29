@@ -16,16 +16,6 @@ const environmentPhotos = [
   { src: '/images/gallery-2.jpg', alt: '按摩療程空間氛圍參考照' },
   { src: '/images/gallery-3.jpg', alt: '室內植栽與柔和燈光的環境參考照' },
   { src: '/images/gallery-4.jpg', alt: '療程空間與用品細節參考照' },
-  { src: '/images/private-room-1.jpg', alt: '室內休息與療程環境參考照' },
-  { src: '/images/private-room-2.jpg', alt: '私人空間環境參考照' },
-  { src: '/images/private-room-3.jpg', alt: '療程區域與室內布置參考照' },
-  { src: '/images/private-room-4.jpg', alt: '室內空間細節參考照' },
-  { src: '/images/studio-second-1.jpg', alt: '按摩床與室內療程空間參考照' },
-  { src: '/images/studio-second-2.jpg', alt: '室內療程空間布置參考照' },
-  { src: '/images/studio-second-3.jpg', alt: '燈光與療程區域環境參考照' },
-  { src: '/images/studio-second-4.jpg', alt: '室內放鬆空間環境參考照' },
-  { src: '/images/bath-1.jpg', alt: '沐浴空間環境參考照' },
-  { src: '/images/bath-2.jpg', alt: '沐浴設備與空間細節參考照' },
 ]
 
 export default function SpacePage() {
