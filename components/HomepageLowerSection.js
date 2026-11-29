@@ -61,6 +61,13 @@ const journalItems = [
   },
 ]
 
+const environmentPhotos = [
+  { src: '/images/gallery-1.jpg', alt: '暖色燈光的按摩療程空間參考照' },
+  { src: '/images/gallery-2.jpg', alt: '按摩床與放鬆空間參考照' },
+  { src: '/images/gallery-3.jpg', alt: '療程空間植栽與燈光細節參考照' },
+  { src: '/images/gallery-4.jpg', alt: '療程用品與柔和燈光細節參考照' },
+]
+
 export default function HomepageLowerSection() {
   return (
     <div className={styles.lowerSection}>
@@ -118,6 +125,21 @@ export default function HomepageLowerSection() {
             <p className={styles.locationRoute}>依客人需求提供外出到府（飯店／旅館／客住處）</p>
             <p className={styles.locationPrivacy}>或臨時租借外部場地（共享空間／計時工作室）。</p>
           </div>
+          <div className={styles.environmentGallery} aria-label="療程環境參考照片">
+            {environmentPhotos.map((photo) => (
+              <div className={styles.environmentPhoto} key={photo.src}>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(max-width: 700px) 50vw, 25vw"
+                />
+              </div>
+            ))}
+          </div>
+          <p className={styles.environmentNote}>
+            環境照片僅供場地氛圍參考，非固定營業地址；實際服務地點依預約需求安排。
+          </p>
         </div>
       </ScrollReveal>
 
