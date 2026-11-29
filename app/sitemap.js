@@ -61,6 +61,11 @@ export default function sitemap() {
     },
 
     {
+      url: `${baseUrl}/space`,
+      lastModified: new Date(),
+    },
+
+    {
       url: `${baseUrl}/weekly-schedule`,
       lastModified: new Date(),
     },

@@ -12,6 +12,7 @@ const menuGroups = [
     items: [
       { label: '首頁', english: 'Home', href: '/' },
       { label: '師傅團隊', english: 'Therapists', href: '/#therapists' },
+      { label: '空間介紹', english: 'Environment', href: '/space' },
       { label: '每週班表', english: 'Weekly Schedule', href: '/weekly-schedule' },
       { label: '價目方案', english: 'Courses & Plans', href: '/#pricing' },
     ],

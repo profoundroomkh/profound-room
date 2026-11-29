@@ -1,0 +1,155 @@
+.main {
+  min-height: 100vh;
+  padding: 112px 0 88px;
+  background: #050505;
+  color: #f2e1d0;
+}
+
+.container {
+  width: min(100% - 32px, 1180px);
+  margin: 0 auto;
+}
+
+.heading {
+  max-width: 780px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #b9977d;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  line-height: 1.5;
+}
+
+.heading h1 {
+  margin: 0;
+  color: #f2e1d0;
+  font-size: clamp(40px, 9vw, 68px);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+
+.notice {
+  display: inline-block;
+  margin: 22px 0 0;
+  padding: 9px 16px;
+  border: 1px solid rgba(216, 184, 159, 0.44);
+  border-radius: 999px;
+  color: #e4c9ad;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.description {
+  max-width: 650px;
+  margin: 18px auto 0;
+  color: rgba(242, 225, 208, 0.68);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.photoCard {
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid rgba(185, 151, 125, 0.2);
+  border-radius: 14px;
+  background: #100e0c;
+}
+
+.photoFrame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #16120f;
+}
+
+.photoFrame img {
+  object-fit: cover;
+}
+
+.caption {
+  min-height: 44px;
+  padding: 11px 12px;
+  color: rgba(242, 225, 208, 0.58);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.finalNote {
+  max-width: 760px;
+  margin: 32px auto 0;
+  color: rgba(242, 225, 208, 0.58);
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.reservationLink {
+  display: flex;
+  width: fit-content;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px auto 0;
+  padding: 0 20px;
+  border: 1px solid rgba(216, 184, 159, 0.42);
+  border-radius: 999px;
+  color: #e0c3a8;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.reservationLink:hover {
+  background: rgba(216, 184, 159, 0.1);
+}
+
+.reservationLink:active {
+  transform: scale(0.98);
+}
+
+@media (min-width: 640px) {
+  .main {
+    padding-top: 144px;
+  }
+
+  .heading {
+    margin-bottom: 52px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .caption {
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 980px) {
+  .gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reservationLink {
+    transition: none;
+  }
+}
