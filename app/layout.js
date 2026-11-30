@@ -16,9 +16,6 @@ export const metadata = {
     apple: '/favicon.png',
   },
   
-  alternates: {
-  canonical: "https://profoundroom.com",
-},
 
   title:
     '深寓 PROFOUND ROOM｜高雄同志按摩 Gay SPA｜直男按摩與男士放鬆空間',

@@ -15,6 +15,7 @@ export const metadata = {
     '高雄男士按摩',
     '高雄男按摩',
   ],
+  alternates: { canonical: 'https://profoundroom.com/journal/gay-massage-vs-normal-massage' },
 }
 
 export default function ArticlePage() {

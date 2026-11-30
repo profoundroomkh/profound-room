@@ -7,6 +7,7 @@ export const metadata = {
 
   description:
     '第一次尋找高雄 Gay SPA？了解選擇男士放鬆空間時需要注意的重點。',
+  alternates: { canonical: 'https://profoundroom.com/journal/kaohsiung-gay-spa' },
 }
 
 export default function Page() {

@@ -2,6 +2,10 @@ import Header from '../../../components/Header'
 import JournalCTA from '../../../components/JournalCTA'
 
 
+export const metadata = {
+  alternates: { canonical: 'https://profoundroom.com/journal/immersive-relaxation-experience' },
+}
+
 export default function ImmersiveRelaxationExperience() {
   return (
     <>

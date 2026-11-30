@@ -2,6 +2,10 @@
 import Header from '../../../components/Header'
 import JournalCTA from '../../../components/JournalCTA'
 
+export const metadata = {
+  alternates: { canonical: 'https://profoundroom.com/journal/first-gay-spa-experience' },
+}
+
 export default function ArticlePage() {
   return (
     <>

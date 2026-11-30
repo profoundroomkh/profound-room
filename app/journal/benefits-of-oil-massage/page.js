@@ -17,6 +17,7 @@ export const metadata = {
     '高雄男士按摩',
     '放鬆舒壓',
   ],
+  alternates: { canonical: 'https://profoundroom.com/journal/benefits-of-oil-massage' },
 }
 
 export default function ArticlePage() {

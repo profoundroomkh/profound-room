@@ -15,6 +15,7 @@ keywords: [
 '高雄 Gay SPA',
 '高雄放鬆空間',
 ],
+  alternates: { canonical: 'https://profoundroom.com/journal/kaohsiung-male-massage-guide' },
 }
 
 export default function ArticlePage() {

@@ -1,6 +1,10 @@
 import Header from '../../../components/Header'
 import JournalCTA from '../../../components/JournalCTA'
 
+export const metadata = {
+  alternates: { canonical: 'https://profoundroom.com/journal/why-people-need-relaxation-at-night' },
+}
+
 export default function WhyPeopleNeedRelaxationAtNight() {
   return (
     <>

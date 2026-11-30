@@ -1,5 +1,9 @@
 import Header from '../../components/Header'
 
+export const metadata = {
+  alternates: { canonical: 'https://profoundroom.com/recruit' },
+}
+
 export default function RecruitPage() {
   return (
     <>

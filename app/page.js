@@ -12,6 +12,10 @@ export const revalidate = 0
 
 // Design reminder: preserve Profound Room's restrained black-and-warm-gold identity;
 // the therapist directory uses controlled motion and explicit booking states.
+export const metadata = {
+  alternates: { canonical: 'https://profoundroom.com/' },
+}
+
 export default async function Home() {
   const initialScheduleFeed = await loadBookingSchedule()
   return (

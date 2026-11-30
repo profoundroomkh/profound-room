@@ -1,5 +1,9 @@
 import Header from '../../../components/Header'
 
+export const metadata = {
+  alternates: { canonical: 'https://profoundroom.com/journal/kaohsiung-private-spa' },
+}
+
 export default function ArticlePage() {
   return (
     <>

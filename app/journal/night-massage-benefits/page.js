@@ -15,6 +15,7 @@ export const metadata = {
     '男士按摩',
     '高雄舒壓',
   ],
+  alternates: { canonical: 'https://profoundroom.com/journal/night-massage-benefits' },
 }
 
 export default function ArticlePage() {

@@ -15,6 +15,7 @@ export const metadata = {
     '男士按摩',
     '高雄放鬆空間',
   ],
+  alternates: { canonical: 'https://profoundroom.com/journal/first-men-spa-experience' },
 }
 
 

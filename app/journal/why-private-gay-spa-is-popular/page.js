@@ -16,6 +16,7 @@ keywords: [
 '男士放鬆空間',
 'Gay Spa Kaohsiung',
 ],
+  alternates: { canonical: 'https://profoundroom.com/journal/why-private-gay-spa-is-popular' },
 }
 
 export default function ArticlePage() {

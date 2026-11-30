@@ -15,6 +15,7 @@ keywords: [
 '高雄男士按摩',
 'Gay Massage Kaohsiung',
 ],
+  alternates: { canonical: 'https://profoundroom.com/journal/how-to-choose-gay-massage-kaohsiung' },
 }
 
 export default function ArticlePage() {
