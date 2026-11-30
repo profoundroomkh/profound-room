@@ -70,7 +70,7 @@ export default function HomeHero() {
             <p className={styles.eyebrow}>KAOHSIUNG · MEN&apos;S SPA</p>
             <h1 id="home-hero-title">高雄 Gay SPA</h1>
             <h2>男士按摩與放鬆空間</h2>
-            <p className={styles.positioning}>無固定實體店面 · 服務地點依需求安排</p>
+            <p className={styles.positioning}>無固定店址 · 三民區與高雄車站周邊預約服務</p>
 
             <div className={styles.heroActions}>
               <a

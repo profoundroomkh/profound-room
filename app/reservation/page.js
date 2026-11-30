@@ -130,7 +130,7 @@ export default function ReservationPage() {
               服務地點安排
             </h2>
             <div className={styles.infoCard}>
-              <p>無固定實體店面，依客人需求提供外出到府（飯店／旅館／客住處）或臨時租借外部場地（共享空間／計時工作室）。</p>
+              <p>深寓無固定實體店面，服務範圍以高雄市三民區及高雄車站步行約 3 分鐘可達的周邊為主；依預約需求安排到府或協調租借附近外部場地。</p>
               <p>預約時請先透過官方 LINE 客服確認服務地點、時段與相關安排。</p>
             </div>
             <p className={styles.locationLine}>
