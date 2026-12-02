@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     question: '服務地點如何安排？',
-    answer: '深寓無固定實體店面，服務範圍以高雄市三民區及高雄車站步行約 3 分鐘可達的周邊為主；依預約需求安排到府或協調租借附近外部場地。實際位置請先透過官方 LINE 確認。',
+    answer: '深寓無固定實體店面，服務範圍以高雄市三民區及高雄車站步行約 3 分鐘可達的周邊為主；依預約需求安排到府或協調租借附近外部場地。非高雄區僅提供外出到府服務，距離起算點依服務地區以高雄車站、屏東車站或台南車站為準；實際位置請先透過官方 LINE 確認。',
   },
   {
     question: '需要提前多久預約？',
@@ -123,7 +123,7 @@ export default function HomepageLowerSection() {
           <div className={styles.locationDetails}>
             <h3>三民區與高雄車站周邊服務範圍</h3>
             <p className={styles.locationRoute}>主要服務範圍為高雄市三民區，包含高雄車站步行約 3 分鐘可達的周邊地帶。</p>
-            <p className={styles.locationPrivacy}>深寓無固定實體店面；依預約需求安排到府或協調租借附近外部場地。實際位置須先由客服確認，收到確認後再前往。</p>
+            <p className={styles.locationPrivacy}>深寓無固定實體店面；高雄地區依預約需求安排到府或協調租借附近外部場地，非高雄區僅提供外出到府服務。實際位置須先由客服確認，收到確認後再前往。</p>
           </div>
           <div className={styles.environmentGallery} aria-label="療程環境參考照片">
             {environmentPhotos.map((photo) => (

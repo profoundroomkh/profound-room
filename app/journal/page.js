@@ -8,10 +8,10 @@ export default function JournalPage() {
   const posts = [
     {
       title:
-        '屏東市直男按摩怎麼找？到府與外部場地預約指南',
+        '屏東市直男按摩怎麼找？外出到府預約指南',
 
       description:
-        '深寓無固定實體店面，依需求安排外出到府或臨時租借外部場地，並整理師傅班表與 LINE 預約流程。',
+        '深寓無固定實體店面，屏東市區僅提供外出到府服務，並整理師傅班表與 LINE 預約流程。',
 
       link:
         '/journal/pingtung-straight-massage',

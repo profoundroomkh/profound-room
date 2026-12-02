@@ -163,6 +163,7 @@ const allTherapists = [
   {
     id: 'odin',
     name: 'Odin／奧丁',
+    serviceArea: '台南市區',
     isNew: false,
     status: 'available',
     height: 170,
@@ -324,6 +325,7 @@ const allTherapists = [
   {
     id: 'bart',
     name: 'Alpha／阿法',
+    serviceArea: '屏東市區',
     isNew: false,
     status: 'available',
     height: 177,
@@ -369,6 +371,8 @@ export const therapistFilters = [
   { id: 'new', label: '新進' },
   { id: 'straight', label: '直男方案' },
   { id: 'available', label: '可預約' },
+  { id: 'pingtung', label: '屏東市區(ALPHA)', serviceArea: '屏東市區' },
+  { id: 'tainan', label: '台南市區(Odin)', serviceArea: '台南市區' },
 ]
 
 // 依「10月派單與帳務」有效師傅服務抽成排序；四手平均分配、Hale 名稱合併，未指定與租借不計入。

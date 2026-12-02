@@ -107,6 +107,8 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
   )
 
   const filteredTherapists = useMemo(() => {
+    const serviceAreaFilter = therapistFilters.find((filter) => filter.id === activeFilter)?.serviceArea
+    if (serviceAreaFilter) return sortedTherapists.filter((item) => item.serviceArea === serviceAreaFilter)
     if (activeFilter === 'new') return sortedTherapists.filter((item) => item.isNew)
     if (activeFilter === 'straight') return sortedTherapists.filter((item) => item.category === 'straight')
     if (activeFilter === 'available') {
@@ -214,7 +216,9 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
       <div className={styles.filterBar} aria-label="篩選師傅">
         {therapistFilters.map((filter) => {
           const count =
-              filter.id === 'all'
+              filter.serviceArea
+              ? regularTherapists.filter((item) => item.serviceArea === filter.serviceArea).length
+              : filter.id === 'all'
               ? regularTherapists.length
               : filter.id === 'new'
                 ? regularTherapists.filter((item) => item.isNew).length
@@ -239,6 +243,9 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
 
       <p className={styles.resultCount} aria-live="polite">
         顯示 {visibleCount} 位師傅
+      </p>
+      <p className={styles.areaNotice}>
+        非高雄區僅提供外出到府服務；到府距離起算點依服務地區查看下方規則。
       </p>
 
       <div className={styles.grid}>
@@ -285,6 +292,12 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
                 <span>VIEW PROFILE</span>
               </div>
               <p className={styles.specialty}>{therapist.specialty}</p>
+              {therapist.serviceArea && (
+                <p className={styles.serviceArea}>
+                  <span>{therapist.serviceArea}</span>
+                  僅提供外出到府服務
+                </p>
+              )}
               {therapist.category === 'straight' && (
                 <div className={styles.specialPricing}>
                   <span className={styles.specialLabel}>直男專屬價目</span>
@@ -445,6 +458,12 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
                   <div className={styles.profileDataWide}>
                     <dt>支援時間</dt>
                     <dd>{selected.supportPeriod}</dd>
+                  </div>
+                )}
+                {selected.serviceArea && (
+                  <div className={styles.profileDataWide}>
+                    <dt>服務地區</dt>
+                    <dd>{selected.serviceArea}・僅提供外出到府服務</dd>
                   </div>
                 )}
                 {selected.category === 'straight' && (

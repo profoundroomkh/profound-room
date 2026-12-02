@@ -3,9 +3,9 @@ import JournalCTA from '../../../components/JournalCTA'
 import JournalArticleSchema from '../../../components/JournalArticleSchema'
 
 export const metadata = {
-  title: '屏東市直男按摩怎麼找？到府與外部場地預約指南｜深寓 PROFOUND ROOM',
+  title: '屏東市直男按摩怎麼找？外出到府預約指南｜深寓 PROFOUND ROOM',
   description:
-    '尋找屏東市直男按摩、屏東市男士按摩或屏東市同志按摩？深寓無固定實體店面，依需求安排外出到府或臨時租借外部場地。',
+    '尋找屏東市直男按摩、屏東市男士按摩或屏東市同志按摩？深寓無固定實體店面，屏東市區僅提供外出到府服務。',
   keywords: [
     '屏東市按摩',
     '屏東市男士按摩',
@@ -19,8 +19,8 @@ export const metadata = {
     canonical: 'https://profoundroom.com/journal/pingtung-straight-massage',
   },
   openGraph: {
-    title: '屏東市直男按摩怎麼找？到府與外部場地預約指南',
-    description: '深寓無固定實體店面，依客人需求提供到府服務或臨時租借外部場地；整理師傅、課程與 LINE 預約流程。',
+    title: '屏東市直男按摩怎麼找？外出到府預約指南',
+    description: '深寓無固定實體店面，屏東市區僅提供外出到府服務；整理師傅、課程與 LINE 預約流程。',
     url: 'https://profoundroom.com/journal/pingtung-straight-massage',
     siteName: 'PROFOUND ROOM 深寓',
     locale: 'zh_TW',
@@ -39,8 +39,8 @@ export default function ArticlePage() {
     <>
       <Header />
       <JournalArticleSchema
-        headline="屏東市直男按摩怎麼找？到府與外部場地預約指南"
-        description="尋找屏東市直男按摩、屏東市男士按摩或屏東市同志按摩？深寓無固定實體店面，依需求安排外出到府或臨時租借外部場地。"
+        headline="屏東市直男按摩怎麼找？外出到府預約指南"
+        description="尋找屏東市直男按摩、屏東市男士按摩或屏東市同志按摩？深寓無固定實體店面，屏東市區僅提供外出到府服務。"
         url="https://profoundroom.com/journal/pingtung-straight-massage"
         keywords={['屏東市直男按摩', '屏東市男士按摩', '屏東市同志按摩']}
       />
@@ -67,7 +67,7 @@ export default function ArticlePage() {
         >
           屏東市直男按摩怎麼找？
           <br />
-          到府與外部場地預約指南
+          外出到府預約指南
         </h1>
         <JournalCTA />
 
@@ -78,12 +78,12 @@ export default function ArticlePage() {
 
         <h2>服務地點如何安排？</h2>
         <p>
-          深寓無固定實體店面，依客人需求提供外出到府（飯店／旅館／客住處）或臨時租借外部場地（共享空間／計時工作室）。
-          預約時請告知偏好的服務方式與區域，客服會協助確認時段、地點與可行安排。
+          深寓無固定實體店面，屏東市區僅提供外出到府服務（飯店／旅館／客住處），不提供外部場地租借。
+          屏東市區到府距離以屏東車站為起點計算；預約時請先透過官方 LINE 確認時段、地點與可行安排。
         </p>
         <p>
-          外出到府或外部場地的實際可行性，會依日期、時段、地點與場地狀況確認；請先等候官方 LINE 客服回覆，
-          完成確認後再前往或安排到府。
+          外出到府服務的實際可行性與費用，會依日期、時段與服務地點確認；請先等候官方 LINE 客服回覆，
+          完成確認後再安排服務。
         </p>
 
         <h2>屏東市直男按摩預約前要先看什麼？</h2>
@@ -137,7 +137,7 @@ export default function ArticlePage() {
         <h2>屏東市直男按摩的預約提醒</h2>
         <p>
           搜尋屏東市直男按摩、屏東市男士按摩或屏東市同志按摩時，先查看師傅與課程，再透過官方 LINE 確認日期、
-          時段及外出到府或外部場地的可行安排，能讓預約資訊更清楚。
+          時段及外出到府服務的可行安排，能讓預約資訊更清楚。
         </p>
 
         <JournalCTA />
