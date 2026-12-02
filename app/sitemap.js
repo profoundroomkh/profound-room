@@ -8,6 +8,11 @@ export default function sitemap() {
     },
 
     {
+      url: `${baseUrl}/journal/tainan-city-massage`,
+      lastModified: new Date(),
+    },
+
+    {
       url: `${baseUrl}/journal/kaohsiung-straight-massage`,
       lastModified: new Date(),
     },

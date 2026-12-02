@@ -19,6 +19,17 @@ export default function JournalPage() {
 
     {
       title:
+        '台南市區按摩怎麼預約？外出到府服務說明',
+
+      description:
+        'Odin 可於台南市區及高雄預約；台南僅提供外出到府，整理服務範圍、到府距離與 LINE 預約確認方式。',
+
+      link:
+        '/journal/tainan-city-massage',
+    },
+
+    {
+      title:
         '高雄直男按摩是什麼？服務對象、方案與預約方式一次看',
 
       description:

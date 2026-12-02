@@ -177,6 +177,17 @@
   line-height: 1.7;
 }
 
+.locationLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 18px;
+}
+
+.locationLinks .textLink {
+  margin-top: 0;
+}
+
 .arrow {
   flex: 0 0 auto;
   align-self: flex-end;

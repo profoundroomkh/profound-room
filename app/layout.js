@@ -21,7 +21,7 @@ export const metadata = {
     '深寓 PROFOUND ROOM｜高雄同志按摩 Gay SPA｜直男按摩與男士放鬆空間',
 
   description:
-    'PROFOUND ROOM 深寓提供高雄預約制同志按摩 Gay SPA、男士按摩、直男按摩與直男同志按摩專屬方案，也服務屏東市來客；無固定實體店面，依需求安排到府或臨時外部場地。',
+    'PROFOUND ROOM 深寓提供高雄預約制同志按摩 Gay SPA、男士按摩、直男按摩與直男同志按摩專屬方案，也服務屏東市來客；無固定實體店面，依需求安排到府或臨時外部場地。ALPHA 可預約屏東市區及高雄，Odin 可預約台南市區及高雄；非高雄區僅提供外出到府服務。',
 
   keywords: [
     '高雄 Gay SPA',
@@ -53,6 +53,14 @@ export const metadata = {
     '屏東市同志按摩',
     '屏東到高雄按摩',
     '屏東男士按摩推薦',
+    '屏東市區按摩',
+    '屏東市區男士按摩',
+    '屏東市區直男按摩',
+    '屏東市區同志按摩',
+    '台南市區按摩',
+    '台南市區男士按摩',
+    '台南市區直男按摩',
+    '台南市區同志按摩',
   ],
 robots: {
   index: true,
@@ -67,7 +75,7 @@ robots: {
 },
   openGraph: {
     title: '高雄同志按摩 Gay SPA｜高雄直男按摩與男士按摩｜深寓 PROFOUND ROOM',
-    description: '高雄預約制同志按摩 Gay SPA、男士按摩與直男同志按摩服務；無固定實體店面，依需求安排到府或外部場地。',
+    description: '高雄預約制同志按摩 Gay SPA、男士按摩與直男同志按摩服務。ALPHA 可在屏東市區與高雄預約，Odin 可在台南市區與高雄預約；非高雄區僅提供外出到府，深寓無固定實體店面。',
     url: 'https://profoundroom.com',
     siteName: 'PROFOUND ROOM 深寓',
     images: [

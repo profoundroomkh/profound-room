@@ -123,7 +123,25 @@ export default function HomepageLowerSection() {
           <div className={styles.locationDetails}>
             <h3>三民區與高雄車站周邊服務範圍</h3>
             <p className={styles.locationRoute}>主要服務範圍為高雄市三民區，包含高雄車站步行約 3 分鐘可達的周邊地帶。</p>
-            <p className={styles.locationPrivacy}>深寓無固定實體店面；高雄地區依預約需求安排到府或協調租借附近外部場地，非高雄區僅提供外出到府服務。實際位置須先由客服確認，收到確認後再前往。</p>
+            <p className={styles.locationPrivacy}>深寓無固定實體店面；高雄地區依預約需求安排到府或協調租借附近外部場地，非高雄區僅提供外出到府服務。ALPHA 可於屏東市區與高雄預約；Odin 可於台南市區與高雄預約，實際時段依師傅班表及客服確認。實際位置須先由客服確認，收到確認後再前往。</p>
+            <div className={styles.locationLinks}>
+              <TrackedLink
+                className={styles.textLink}
+                href="/journal/pingtung-straight-massage"
+                eventName="location_service_area_article_click"
+                eventParameters={{ source: 'homepage_location', area: 'pingtung' }}
+              >
+                屏東市區外出服務說明 <span aria-hidden="true">→</span>
+              </TrackedLink>
+              <TrackedLink
+                className={styles.textLink}
+                href="/journal/tainan-city-massage"
+                eventName="location_service_area_article_click"
+                eventParameters={{ source: 'homepage_location', area: 'tainan' }}
+              >
+                台南市區外出服務說明 <span aria-hidden="true">→</span>
+              </TrackedLink>
+            </div>
           </div>
           <div className={styles.environmentGallery} aria-label="療程環境參考照片">
             {environmentPhotos.map((photo) => (
