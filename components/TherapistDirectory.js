@@ -245,7 +245,7 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
         顯示 {visibleCount} 位師傅
       </p>
       <p className={styles.areaNotice}>
-        非高雄區僅提供外出到府服務；到府距離起算點依服務地區查看下方規則。
+        地區標籤表示額外外出支援範圍，不代表只服務該地區；ALPHA、Odin 在高雄也可預約。非高雄區僅提供外出到府服務。
       </p>
 
       <div className={styles.grid}>
@@ -294,8 +294,8 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
               <p className={styles.specialty}>{therapist.specialty}</p>
               {therapist.serviceArea && (
                 <p className={styles.serviceArea}>
-                  <span>{therapist.serviceArea}</span>
-                  僅提供外出到府服務
+                  <span>高雄＋{therapist.serviceArea}</span>
+                  非高雄區僅提供外出到府
                 </p>
               )}
               {therapist.category === 'straight' && (
@@ -463,7 +463,7 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
                 {selected.serviceArea && (
                   <div className={styles.profileDataWide}>
                     <dt>服務地區</dt>
-                    <dd>{selected.serviceArea}・僅提供外出到府服務</dd>
+                    <dd>高雄及{selected.serviceArea}皆可預約；非高雄區僅提供外出到府服務</dd>
                   </div>
                 )}
                 {selected.category === 'straight' && (
