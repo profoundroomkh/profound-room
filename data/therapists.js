@@ -39,7 +39,7 @@ const allTherapists = [
   },
   {
     id: 'lucian',
-    name: 'Lucain',
+    name: 'Lucian／路西恩',
     isNewest: true,
     isNew: true,
     status: 'available',
