@@ -208,6 +208,23 @@
   background: linear-gradient(155deg, rgba(27, 21, 17, 0.86), rgba(8, 8, 7, 0.96));
 }
 
+.clickableCard {
+  width: 100%;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: border-color 160ms ease, transform 160ms ease, background 160ms ease;
+}
+
+.clickableCard:hover,
+.clickableCard:focus-visible {
+  border-color: rgba(222, 184, 128, 0.72);
+  background: linear-gradient(155deg, rgba(42, 29, 21, 0.94), rgba(12, 10, 8, 0.98));
+  outline: none;
+  transform: translateY(-3px);
+}
+
 .offerLabel {
   display: flex;
   min-height: 44px;
@@ -237,7 +254,17 @@
 }
 
 .offerSummary {
-  display: none;
+  display: block;
+  margin: 12px 0 0;
+  color: rgba(242, 225, 208, 0.72);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.offerSummary strong {
+  color: #f2d6ab;
+  font-size: 12px;
+  letter-spacing: 0.08em;
 }
 
 .policy {

@@ -5,30 +5,41 @@ import styles from './HomePromotion.module.css'
 
 const LINE_URL = 'https://line.me/R/ti/p/@637fbbyh'
 
+function openProfile(therapistId) {
+  const trigger = document.getElementById(`${therapistId}-profile-trigger`)
+  if (!trigger) return
+
+  trigger.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  window.setTimeout(() => trigger.click(), 250)
+}
+
 const novemberTopTherapists = [
   {
     rank: '01',
-    name: 'Dylan／迪倫',
-    image: '/images/therapist-Dylan-1.JPG',
-    alt: '11 月排名第一師傅 Dylan／迪倫照片',
-    kicker: 'NOVEMBER NO.1',
-    summary: '陽光親切・自然互動。預約前請先確認最新班表。',
+    id: 'jeph',
+    name: 'Jeph／哲夫',
+    image: '/images/therapist-Jeph-cutout.webp',
+    alt: '11 月業績第一名 Jeph／哲夫照片',
+    kicker: '業績王 · 25 組',
+    summary: '11 月總營收排名第一。點擊查看師傅資料與照片。',
   },
   {
     rank: '02',
-    name: 'Owen／歐文',
-    image: '/images/therapist-Owen-1.webp',
-    alt: '11 月排名第二師傅 Owen／歐文照片',
-    kicker: 'NOVEMBER NO.2',
-    summary: '薄肌反差・自然沉穩。實際可預約時段依班表安排。',
+    id: 'dylan',
+    name: 'Dylan／迪倫',
+    image: '/images/therapist-Dylan-1.JPG',
+    alt: '11 月業績第二名 Dylan／迪倫照片',
+    kicker: '業績王 · 15 組',
+    summary: '11 月總營收排名第二。點擊查看師傅資料與照片。',
   },
   {
     rank: '03',
-    name: 'Milo／米洛',
-    image: '/images/therapist-Milo-cutout.webp',
-    alt: '11 月排名第三師傅 Milo／米洛照片',
-    kicker: 'NOVEMBER NO.3',
-    summary: '溫暖陪伴・親切自然。預約前請先向客服確認時段。',
+    id: 'owen',
+    name: 'Owen／歐文',
+    image: '/images/therapist-Owen-1.webp',
+    alt: '11 月業績第三名 Owen／歐文照片',
+    kicker: '業績王 · 12 組',
+    summary: '11 月總營收排名第三。點擊查看師傅資料與照片。',
   },
 ]
 
@@ -37,16 +48,22 @@ export default function HomePromotion() {
     <section id="top-three" className={styles.section} aria-labelledby="top-three-title">
       <div className={styles.container}>
         <header className={styles.heading}>
-          <p className={styles.eyebrow}>MONTHLY RANKING · 2026.11</p>
-          <h2 id="top-three-title">11 月前三排名</h2>
+          <p className={styles.eyebrow}>NOVEMBER PERFORMANCE · 2026.11</p>
+          <h2 id="top-three-title">11 月業績王</h2>
           <p className={styles.lead}>
-            依 11 月派單與帳務紀錄整理本月前三名。查看師傅介紹後，請透過官方 LINE 確認班表與預約安排。
+            依 11 月總營收排序：Jeph／哲夫 25 組、Dylan／迪倫 15 組、Owen／歐文 12 組。點擊照片即可查看個人資料卡。
           </p>
         </header>
 
         <div className={styles.offerGrid}>
           {novemberTopTherapists.map((therapist) => (
-            <article className={styles.offerCard} key={therapist.name}>
+            <button
+              type="button"
+              className={`${styles.offerCard} ${styles.clickableCard}`}
+              key={therapist.name}
+              onClick={() => openProfile(therapist.id)}
+              aria-label={`查看 ${therapist.name} 的個人資料卡`}
+            >
               <div className={styles.offerLabel}>
                 <span>{therapist.rank}</span>
                 <h3>{therapist.name}</h3>
@@ -64,7 +81,7 @@ export default function HomePromotion() {
                 <strong>{therapist.kicker}</strong><br />
                 {therapist.summary}
               </p>
-            </article>
+            </button>
           ))}
         </div>
 
