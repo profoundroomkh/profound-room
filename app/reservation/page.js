@@ -55,8 +55,8 @@ export default function ReservationPage() {
           <p className={styles.eyebrow}>RESERVATION GUIDE</p>
           <h1 className={styles.title}>預約方式</h1>
           <p className={styles.lead}>
-            深寓 PROFOUND ROOM 提供高雄預約制 Gay SPA 與男士按摩服務，
-            希望每一次預約，都能保有安靜、界線感與舒適節奏。
+            深寓 PROFOUND ROOM 接受預約需求，協助客人與合作師傅完成媒合及派單。
+            高雄預約制 Gay SPA 與男士按摩的時段、師傅與服務地點，會依需求協助確認。
           </p>
 
           <div className={styles.actions}>

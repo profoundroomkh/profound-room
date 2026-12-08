@@ -61,7 +61,7 @@ export default async function Home() {
                 fontSize: '17px',
               }}
             >
-              PROFOUND ROOM 深寓提供高雄預約制 Gay SPA、男士按摩、精油舒壓與深層放鬆服務。
+              PROFOUND ROOM 深寓接受預約需求，協助客人與合作師傅完成媒合及派單；服務內容涵蓋高雄預約制 Gay SPA、男士按摩、精油舒壓與深層放鬆。
               <br /><br />
               另有直男按摩與直男同志按摩專屬方案，價格與一般師傅不同，預約前請先確認價目。
               <br /><br />

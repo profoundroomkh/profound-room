@@ -34,7 +34,7 @@ const faqs = [
   {
     question: '服務是完全預約制嗎？',
     answer:
-      '是的，深寓採完全預約制，不接受未經確認的現場到訪。深寓無固定實體店面，服務地點會依需求事先協調。',
+      '是的，深寓接受預約需求，協助客人與合作師傅完成媒合及派單，不接受未經確認的現場到訪。深寓無固定實體店面，服務地點會依需求事先協調。',
   },
   {
   question: '服務地點如何安排？',
@@ -85,7 +85,7 @@ export default function FAQPage() {
           <p className={styles.eyebrow}>FAQ</p>
           <h1 className={styles.title}>常見問題</h1>
           <p className={styles.lead}>
-            關於預約制男士 SPA、第一次體驗與服務安排的問題，都整理在這裡。
+            關於預約制男士 SPA、男士按摩、第一次體驗與服務安排的問題，都整理在這裡。
           </p>
 
           <section className={styles.faqList} aria-label="常見問題列表">

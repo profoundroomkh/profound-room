@@ -8,7 +8,7 @@ const LINE_URL = 'https://line.me/R/ti/p/@637fbbyh'
 const faqs = [
   {
     question: '是否採完全預約制？',
-    answer: '是的，PROFOUND ROOM 為高雄完全預約制 Gay SPA 與男士放鬆空間。',
+    answer: '是的，深寓接受預約需求，協助客人與合作師傅完成媒合及派單，並依需求確認高雄 Gay SPA 與男士按摩的師傅、時段及服務地點。',
   },
   {
     question: '第一次預約會尷尬嗎？',

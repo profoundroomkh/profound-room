@@ -57,10 +57,10 @@ export default function Page() {
           </p>
 
           <p style={{ lineHeight: '2' }}>
-            PROFOUND ROOM 深寓位於高雄，
-            提供預約制 Gay SPA 與男士放鬆空間，
-            希望讓每位來訪者都能在安靜環境中，
-            找回屬於自己的放鬆節奏。
+            PROFOUND ROOM 深寓接受高雄預約需求，
+            協助客人與合作師傅完成媒合及派單，
+            安排預約制 Gay SPA 與男士放鬆服務，
+            讓每位來訪者都能在合適安排中找回自己的放鬆節奏。
           </p>
         </div>
       </main>
