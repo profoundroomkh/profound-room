@@ -435,10 +435,16 @@
   }
 
   .offerCard {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
     padding: 10px 12px;
   }
 
   .offerLabel {
+    grid-column: 2;
+    grid-row: 1;
     min-height: auto;
     padding: 0 1px 4px;
   }
@@ -448,10 +454,21 @@
   }
 
   .offerPoster {
-    display: none;
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 64px;
+    aspect-ratio: 1;
+    border-color: rgba(201, 168, 126, 0.34);
+  }
+
+  .offerPoster img {
+    object-fit: cover;
   }
 
   .offerSummary {
+    grid-column: 2;
+    grid-row: 2;
     display: block;
     margin: 0;
     color: rgba(242, 225, 208, 0.72);

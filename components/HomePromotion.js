@@ -19,27 +19,27 @@ const novemberTopTherapists = [
     id: 'jeph',
     name: 'Jeph／哲夫',
     image: '/images/therapist-Jeph-cutout.webp',
-    alt: '11 月業績第一名 Jeph／哲夫照片',
-    kicker: '業績王',
-    summary: '11 月總營收排名第一。點擊查看師傅資料與照片。',
+    alt: '11 月接待數排名第一 Jeph／哲夫照片',
+    kicker: '接待數排名',
+    summary: '11 月接待數排名第一。點擊查看師傅資料與照片。',
   },
   {
     rank: '02',
     id: 'dylan',
     name: 'Dylan／迪倫',
     image: '/images/therapist-Dylan-1.JPG',
-    alt: '11 月業績第二名 Dylan／迪倫照片',
-    kicker: '業績王',
-    summary: '11 月總營收排名第二。點擊查看師傅資料與照片。',
+    alt: '11 月接待數排名第二 Dylan／迪倫照片',
+    kicker: '接待數排名',
+    summary: '11 月接待數排名第二。點擊查看師傅資料與照片。',
   },
   {
     rank: '03',
     id: 'owen',
     name: 'Owen／歐文',
     image: '/images/therapist-Owen-1.webp',
-    alt: '11 月業績第三名 Owen／歐文照片',
-    kicker: '業績王',
-    summary: '11 月總營收排名第三。點擊查看師傅資料與照片。',
+    alt: '11 月接待數排名第三 Owen／歐文照片',
+    kicker: '接待數排名',
+    summary: '11 月接待數排名第三。點擊查看師傅資料與照片。',
   },
 ]
 
@@ -48,10 +48,10 @@ export default function HomePromotion() {
     <section id="top-three" className={styles.section} aria-labelledby="top-three-title">
       <div className={styles.container}>
         <header className={styles.heading}>
-          <p className={styles.eyebrow}>NOVEMBER PERFORMANCE · 2026.11</p>
-          <h2 id="top-three-title">11 月業績王</h2>
+          <p className={styles.eyebrow}>NOVEMBER BOOKINGS · 2026.11</p>
+          <h2 id="top-three-title">11 月接待數排名</h2>
           <p className={styles.lead}>
-            依 11 月總營收排序呈現前三名。點擊師傅縮圖即可查看個人資料卡。
+            依 11 月接待數排序呈現前三名。點擊師傅縮圖即可查看個人資料卡。
           </p>
         </header>
 
