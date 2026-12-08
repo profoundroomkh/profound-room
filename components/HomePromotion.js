@@ -68,7 +68,7 @@ export default function HomePromotion() {
                 <span>{therapist.rank}</span>
                 <h3>{therapist.name}</h3>
               </div>
-              <figure className={styles.offerPoster}>
+              <figure className={`${styles.offerPoster} ${therapist.id === 'jeph' ? styles.jephPoster : ''}`}>
                 <Image
                   src={therapist.image}
                   alt={therapist.alt}

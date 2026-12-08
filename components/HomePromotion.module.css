@@ -466,6 +466,10 @@
     object-fit: cover;
   }
 
+  .jephPoster img {
+    object-position: center top;
+  }
+
   .offerSummary {
     grid-column: 2;
     grid-row: 2;
