@@ -1,0 +1,195 @@
+.page {
+  min-height: 100vh;
+  background: #050505;
+  color: #f2e1d0;
+  padding: 150px 20px 90px;
+}
+
+.shell {
+  width: min(920px, 100%);
+  margin: 0 auto;
+}
+
+.eyebrow,
+.sectionLabel {
+  margin: 0 0 18px;
+  color: #b9905b;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: .18em;
+  line-height: 1.5;
+}
+
+.page h1,
+.page h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+
+.page h1 {
+  max-width: 850px;
+  margin: 0;
+  font-size: clamp(42px, 7vw, 78px);
+  line-height: 1.06;
+}
+
+.lead {
+  max-width: 760px;
+  margin: 30px 0 0;
+  color: #d5c5b7;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid #b9905b;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: .04em;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.primaryButton {
+  background: #b9905b;
+  color: #080706;
+}
+
+.secondaryButton {
+  color: #e9d8c5;
+}
+
+.primaryButton:hover,
+.primaryButton:focus-visible {
+  background: #e1bd88;
+}
+
+.secondaryButton:hover,
+.secondaryButton:focus-visible {
+  background: #e9d8c5;
+  color: #080706;
+}
+
+.section,
+.faqSection {
+  margin-top: 94px;
+  padding-top: 48px;
+  border-top: 1px solid rgba(185, 144, 91, .35);
+}
+
+.page h2 {
+  max-width: 760px;
+  margin: 0 0 24px;
+  font-size: clamp(30px, 4.4vw, 48px);
+  line-height: 1.2;
+}
+
+.section p,
+.faqItem p,
+.finalCta p,
+.note {
+  max-width: 760px;
+  margin: 0 0 20px;
+  color: #cbbcaf;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.steps {
+  max-width: 760px;
+  margin: 0;
+  padding-left: 24px;
+  color: #d8c8ba;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.steps li {
+  margin: 0 0 12px;
+  padding-left: 8px;
+}
+
+.note {
+  margin-top: 24px;
+  color: #b9905b;
+}
+
+.faqList {
+  max-width: 760px;
+}
+
+.faqItem {
+  border-bottom: 1px solid rgba(185, 144, 91, .25);
+}
+
+.faqItem summary {
+  cursor: pointer;
+  padding: 22px 0;
+  color: #f2e1d0;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.faqItem p {
+  padding: 0 0 20px;
+  margin-bottom: 0;
+}
+
+.finalCta {
+  margin-top: 94px;
+  padding: 52px 0 0;
+  border-top: 1px solid rgba(185, 144, 91, .35);
+}
+
+.finalCta h2 {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: 126px 18px 64px;
+  }
+
+  .page h1 {
+    font-size: clamp(38px, 12vw, 58px);
+  }
+
+  .lead {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .section,
+  .faqSection,
+  .finalCta {
+    margin-top: 68px;
+    padding-top: 34px;
+  }
+
+  .page h2 {
+    font-size: 32px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+}
