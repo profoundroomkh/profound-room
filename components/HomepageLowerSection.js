@@ -5,26 +5,54 @@ import styles from './HomepageLowerSection.module.css'
 
 const LINE_URL = 'https://line.me/R/ti/p/@637fbbyh'
 
-const faqs = [
+export const homepageFaqs = [
   {
-    question: '是否採完全預約制？',
-    answer: '是的，深寓接受預約需求，協助客人與合作師傅完成媒合及派單，並依需求確認高雄 Gay SPA 與男士按摩的師傅、時段及服務地點。',
+    question: '高雄下班後去哪裡按摩？',
+    answer: '深寓提供預約制男士按摩與 Gay SPA，可依師傅班表安排晚間時段。服務範圍以高雄市三民區及高雄車站周邊為主，請先加官方 LINE 確認師傅、時間與服務地點。',
   },
   {
-    question: '第一次預約會尷尬嗎？',
-    answer: '許多第一次接觸男士 SPA 的來訪者，也會在預約前感到緊張，但實際進入空間後通常很快就能放鬆。',
+    question: '高雄同志按摩多少錢？',
+    answer: '目前 100 分鐘方案包括：不指定師傅 NT$2,000、一般指定師傅 NT$2,200、直男師傅 NT$2,700，以及雙手聯彈方案 NT$4,000。實際預約前請先透過官方 LINE 確認。',
   },
   {
-    question: '服務地點如何安排？',
-    answer: '深寓無固定實體店面，服務範圍以高雄市三民區及高雄車站步行約 3 分鐘可達的周邊為主；依預約需求安排到府或協調租借附近外部場地。非高雄區僅提供外出到府服務，距離起算點依服務地區以高雄車站、屏東車站或台南車站為準；實際位置請先透過官方 LINE 確認。',
+    question: '直男師傅是什麼？',
+    answer: '直男師傅是深寓提供的直男按摩與直男同志按摩專屬方案。直男師傅方案為 100 分鐘 NT$2,700，價格與一般指定師傅不同，請預約前先確認可安排的師傅與時段。',
   },
   {
-    question: '需要提前多久預約？',
-    answer: '建議提前 1–3 天預約，熱門時段通常較快額滿；提前預約可享有相關折扣。',
+    question: '雙手聯彈是什麼？',
+    answer: '雙手聯彈是兩位師傅同時提供服務的 100 分鐘優惠方案，價格為 NT$4,000。優惠方案不可使用其他折扣，是否能安排需先加官方 LINE 確認。',
   },
   {
-    question: '取消或改期時需要注意什麼？',
-    answer: '如需取消或改期，請儘早透過官方 LINE 聯繫客服；若遇突發狀況，也請主動告知，以便協助安排。',
+    question: '台南、屏東可以到府嗎？',
+    answer: '可以依師傅班表安排。非高雄地區僅提供外出到府服務，ALPHA 可支援屏東市區及高雄，Odin 可支援台南市區及高雄；實際時段與可安排範圍請先加官方 LINE 確認。',
+  },
+  {
+    question: '高雄服務地點在哪裡？',
+    answer: '深寓無固定實體店面，主要服務範圍為高雄市三民區及高雄車站周邊。高雄地區依預約需求安排到府或協調租借附近外部場地，實際位置須由官方 LINE 客服確認後再前往。',
+  },
+  {
+    question: '高雄車站是深寓的固定地址嗎？',
+    answer: '不是。高雄車站只是高雄地區到府距離的計算起點與服務範圍參考，深寓沒有固定實體店面，也不公開未經預約確認的地址。',
+  },
+  {
+    question: '第一次預約男士按摩要怎麼開始？',
+    answer: '先加深寓官方 LINE，提供想預約的日期、時間、服務地區與方案需求。客服會協助確認合作師傅、可預約時段及服務地點，確認完成後再依指引前往。',
+  },
+  {
+    question: '深寓接受現場直接到訪嗎？',
+    answer: '不接受未經確認的現場到訪。深寓接受預約需求，協助客人與合作師傅完成媒合及派單，請先透過官方 LINE 完成日期、時段與地點確認。',
+  },
+  {
+    question: '100 分鐘按摩包含哪些服務？',
+    answer: '一般 100 分鐘基本服務項目包含指壓、油壓、體推與機能保養。不同師傅的服務方式與可安排內容可能不同，請預約前透過官方 LINE 確認。',
+  },
+  {
+    question: '不指定師傅方案是多少錢？',
+    answer: '不指定師傅方案為 100 分鐘 NT$2,000。此方案不可使用其他優惠，實際可安排時段請先加官方 LINE 詢問。',
+  },
+  {
+    question: '取消或改期預約要怎麼辦？',
+    answer: '如需取消或改期，請儘早透過官方 LINE 聯繫客服；若遇突發疾病、交通事故或其他重大緊急狀況，也請主動告知，以便協助安排。',
   },
 ]
 
@@ -175,14 +203,11 @@ export default function HomepageLowerSection() {
         </div>
 
         <div className={styles.faqList}>
-          {faqs.map((faq) => (
-            <details className={styles.faqItem} key={faq.question}>
-              <summary>
-                <span>{faq.question}</span>
-                <span className={styles.faqIcon} aria-hidden="true">+</span>
-              </summary>
+          {homepageFaqs.map((faq, index) => (
+            <article className={styles.faqItem} key={faq.question}>
+              <h3 className={styles.faqQuestion}>{index + 1}. {faq.question}</h3>
               <p>{faq.answer}</p>
-            </details>
+            </article>
           ))}
         </div>
 
