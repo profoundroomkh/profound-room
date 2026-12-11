@@ -38,7 +38,9 @@
   font-size: clamp(35px, 5.5vw, 62px);
   font-weight: 400;
   letter-spacing: 0.12em;
-  line-height: 1.2;
+  line-height: 1.5;
+  padding: 0.12em 0 0.1em;
+  overflow: visible;
   -webkit-background-clip: text;
 }
 
@@ -351,6 +353,9 @@
     margin: 10px 0;
     font-size: clamp(29px, 8vw, 36px);
     letter-spacing: 0.08em;
+    line-height: 1.5;
+    padding: 0.12em 0 0.1em;
+    overflow: visible;
   }
 
   .lead {
