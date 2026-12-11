@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   FULLY_BOOKED_LABEL,
   PENDING_UPDATE_LABEL,
@@ -39,6 +39,7 @@ export default function WeeklySchedule({ scheduleWindow, scheduleStatus = 'loadi
   const [activeDay, setActiveDay] = useState(() => (todayIndex >= 0 ? todayIndex : 0))
   const [viewMode, setViewMode] = useState('day')
   const [selectedTherapistId, setSelectedTherapistId] = useState(scheduleRows[0]?.id || '')
+  const desktopTableRef = useRef(null)
   const scheduleRange = `${scheduleDays[0].date}–${scheduleDays[scheduleDays.length - 1].date}`
   const selectedTherapist = useMemo(
     () => scheduleRows.find((therapist) => therapist.id === selectedTherapistId) || scheduleRows[0],
@@ -48,6 +49,27 @@ export default function WeeklySchedule({ scheduleWindow, scheduleStatus = 'loadi
   useEffect(() => {
     if (todayIndex >= 0) setActiveDay(todayIndex)
   }, [dateKey, todayIndex])
+
+  useEffect(() => {
+    const wrapper = desktopTableRef.current
+    const day = scheduleDays[activeDay]
+    if (!wrapper || !day || viewMode !== 'day') return
+
+    const frame = window.requestAnimationFrame(() => {
+      const target = wrapper.querySelector(`[data-schedule-day-key="${day.key}"]`)
+      if (!target) return
+
+      const stickyColumnWidth = wrapper.querySelector('tbody th')?.offsetWidth || 0
+      const targetCenter = target.offsetLeft + target.offsetWidth / 2
+      const visibleCenter = stickyColumnWidth + (wrapper.clientWidth - stickyColumnWidth) / 2
+      const maxScrollLeft = wrapper.scrollWidth - wrapper.clientWidth
+      const nextScrollLeft = Math.max(0, Math.min(maxScrollLeft, targetCenter - visibleCenter))
+
+      wrapper.scrollTo({ left: nextScrollLeft, behavior: 'smooth' })
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [activeDay, scheduleDays, viewMode])
 
   const selectedDay = scheduleDays[activeDay]
   const selectedRows = useMemo(
@@ -243,7 +265,7 @@ export default function WeeklySchedule({ scheduleWindow, scheduleStatus = 'loadi
             <p className={styles.mobileHint}>未列出代表當日未排班；「待更新」代表班次尚未提供；「詢問」請先透過官方 LINE 確認；「預約滿」代表當日名額已滿。</p>
           </div>
 
-          <div className={styles.desktopTableWrap}>
+          <div className={styles.desktopTableWrap} ref={desktopTableRef}>
             <table>
               <caption className={styles.srOnly}>{scheduleRange} 深寓師傅班表</caption>
               <thead>
@@ -253,6 +275,7 @@ export default function WeeklySchedule({ scheduleWindow, scheduleStatus = 'loadi
                     <th
                       scope="col"
                       key={day.key}
+                      data-schedule-day-key={day.key}
                       className={activeDay === index ? styles.dayColumnActive : undefined}
                     >
                       {day.label} {day.date}
