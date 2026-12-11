@@ -15,8 +15,8 @@ const allTherapists = [
     size: '16/5',
     specialty: '按摩技巧熟練•反差感',
     images: [
-      '/images/therapist-Manson-1.webp',
       '/images/therapist-Manson-2.webp',
+      '/images/therapist-Manson-1.webp',
     ],
   },
   {
@@ -155,9 +155,9 @@ const allTherapists = [
     size: '16/5',
     specialty: '陽光親切・自然互動',
     images: [
-      '/images/therapist-Dylan-1.JPG',
       '/images/therapist-Dylan-2.JPG',
       '/images/therapist-Dylan-3.JPG',
+      '/images/therapist-Dylan-1.JPG',
     ],
   },
   {
@@ -265,8 +265,8 @@ const allTherapists = [
     size: '17/4.5',
     specialty: '薄肌・反差',
     images: [
-      '/images/therapist-Owen-1.webp',
       '/images/therapist-Owen-cutout.webp',
+      '/images/therapist-Owen-1.webp',
       '/images/therapist-Owen-3.JPG',
       '/images/therapist-Owen-4.JPG',
     ],
@@ -335,8 +335,8 @@ const allTherapists = [
     size: null,
     specialty: '低調內向・刺青反差',
     images: [
-      '/images/therapist-Bart-1.jpg',
       '/images/therapist-Bart-2.jpg',
+      '/images/therapist-Bart-1.jpg',
     ],
   },
   {

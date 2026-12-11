@@ -66,6 +66,9 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
   const [activeFilter, setActiveFilter] = useState('all')
   const [selected, setSelected] = useState(null)
   const [currentImage, setCurrentImage] = useState(0)
+  const [imageSize, setImageSize] = useState(null)
+  // 切換照片時重設，避免上一張的長寬比殘留
+  useEffect(() => { setImageSize(null) }, [currentImage, selected?.id])
   const [notice, setNotice] = useState('')
   const closeButtonRef = useRef(null)
   const lastTriggerRef = useRef(null)
@@ -371,7 +374,10 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
               ×
             </button>
 
-            <div className={styles.modalMedia}>
+            <div
+              className={styles.modalMedia}
+              style={imageSize ? { aspectRatio: `${imageSize.width} / ${imageSize.height}` } : undefined}
+            >
               <Image
                 src={selected.images[currentImage]}
                 alt={selected.imageAlts?.[currentImage] || `${selected.name} 師傅照片 ${currentImage + 1}`}
@@ -379,6 +385,10 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
                 sizes="(max-width: 799px) 100vw, 55vw"
                 className={styles.modalImage}
                 priority
+                onLoad={(event) => setImageSize({
+                  width: event.currentTarget.naturalWidth,
+                  height: event.currentTarget.naturalHeight,
+                })}
               />
               <span className={styles.modalPhotoNameLabel} aria-hidden="true">{selected.name}</span>
 
