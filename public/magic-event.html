@@ -256,6 +256,19 @@
   .big-card .face.big-back{pointer-events:none}
   .big-card.flipped .face.big-back{pointer-events:auto}
   .big-card.flipped .face:not(.big-back){pointer-events:none}
+  /* deterministic face hiding: iPhone Safari ignores backface-visibility
+     for descendants that get their own compositing layer (the back's
+     drop-shadowed magic-circle art, the translated 點按翻牌 hint), so a
+     flipped card showed the mirrored back art overlaid on the front.
+     Swap visibility at the flip's midpoint (.45s of the .9s turn) so
+     only the face turned toward the viewer is ever painted. */
+  .tcard .face,.big-card .face{transition:visibility 0s linear .45s}
+  .tcard .face.front{visibility:hidden}
+  .tcard.flipped .face.front{visibility:visible}
+  .tcard.flipped .face.cover{visibility:hidden}
+  .big-card .face.big-back{visibility:hidden}
+  .big-card.flipped .face.big-back{visibility:visible}
+  .big-card.flipped .face:not(.big-back){visibility:hidden}
   .tcard:not(.flipped):hover .tcard-inner{transform:rotateY(-5deg) translateY(-3px)}
   .tcard.found .face.front{box-shadow:0 0 0 2.5px var(--gold-soft),0 18px 38px rgba(0,0,0,.65),inset 0 0 0 1px #a87f3d}
   .corner{position:absolute; width:34%; max-width:52px; aspect-ratio:1; color:#a87f3d; z-index:3; pointer-events:none}
@@ -999,7 +1012,8 @@
     .age-gate{transition:none}
     .mote{display:none}
     html{scroll-behavior:auto}
-    .tcard-inner{transition:none}
+    .tcard-inner,.big-inner{transition:none}
+    .tcard .face,.big-card .face{transition:none}
   }
 </style>
 
