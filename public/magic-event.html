@@ -59,11 +59,6 @@
   }
   .wrap{position:relative; z-index:2; max-width:1220px; margin:0 auto; padding:0 20px}
   a{color:var(--gold-soft)}
-  .preview-bar{
-    position:relative; z-index:3; text-align:center; font-size:13px; letter-spacing:.08em;
-    color:var(--gold-pale); background:linear-gradient(90deg,var(--wine-deep),var(--wine),var(--wine-deep));
-    border-bottom:1px solid var(--line); padding:8px 16px; font-weight:700;
-  }
 
   /* ---------- header / menu ---------- */
   header.site{position:sticky; top:0; z-index:30; background:rgba(28,17,8,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
@@ -84,7 +79,6 @@
   html[lang="en"] .loc-copy h3,html[lang="en"] .detail-copy h3,html[lang="en"] .rank-policy h3{letter-spacing:.02em;text-indent:0}
   html[lang="en"] .btn,html[lang="en"] .menu-btn,html[lang="en"] .nav-cta,html[lang="en"] .menu-cta,
   html[lang="en"] .filters button,html[lang="en"] .sched-tabs button{letter-spacing:.04em}
-  html[lang="en"] .preview-bar{letter-spacing:.02em}
   html[lang="en"] .book-plaque .big{letter-spacing:.08em;text-indent:.08em}
   html[lang="en"] .book-plaque .small{letter-spacing:.06em;text-indent:.06em}
   html[lang="en"] .scroll h3{letter-spacing:.06em;text-indent:.06em}
@@ -653,7 +647,6 @@
 </head>
 <body>
 <div id="dust" aria-hidden="true"></div>
-<div class="preview-bar">一個月限定魔法牌活動 · 首頁預覽版（尚未上官網）· MENU 其他頁面連回官網原頁</div>
 <style>
   /* ---------- schedule scroll ---------- */
   .scroll{
@@ -2312,7 +2305,6 @@
   /* ---------- language switch (in-page dictionary, EN / 繁中) ---------- */
   var currentLang = "zh";
   var EN_TEXT = {
-    "一個月限定魔法牌活動 · 首頁預覽版（尚未上官網）· MENU 其他頁面連回官網原頁":"One-month magic-card event · Homepage preview (not yet on the official site) · Other MENU pages link to the official site",
     "開啟網站選單":"Open site menu","網站選單":"Site menu","關閉網站選單":"Close site menu",
     "年齡確認":"Age Verification",
     "本網站內容與服務僅限年滿 18 歲者瀏覽與預約。":"This website's content and services are for visitors aged 18 and over only.",
