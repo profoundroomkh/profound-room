@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="深寓 PROFOUND ROOM 一個月限定魔法牌活動預覽：高雄預約制男士按摩、Gay SPA、直男按摩。18 位師傅化身舊式魔法牌，翻牌挑師傅。">
+<meta name="description" content="深寓 PROFOUND ROOM 魔法牌活動：高雄預約制男士按摩、Gay SPA、直男按摩。18 位師傅化身舊式魔法牌，翻牌挑師傅。活動頁面至 12/31 止。">
 <link rel="icon" href="data:,">
-<title>深寓 PROFOUND ROOM｜一個月限定 魔法牌活動（預覽版）</title>
+<title>深寓 PROFOUND ROOM｜魔法牌活動</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -61,6 +61,17 @@
   a{color:var(--gold-soft)}
 
   /* ---------- header / menu ---------- */
+  .event-banner{
+    position:relative; z-index:31; text-align:center;
+    background:linear-gradient(180deg,var(--wine2),var(--wine) 60%,var(--wine-deep));
+    color:var(--gold-pale); border-bottom:1px solid var(--gold);
+    font-family:"Noto Serif TC",serif; font-weight:700;
+    font-size:14.5px; letter-spacing:.22em; text-indent:.22em;
+    padding:10px 16px; line-height:1.6;
+  }
+  .event-banner .star{color:var(--gold-soft); font-size:12px; vertical-align:1px}
+  html[lang="en"] .event-banner{letter-spacing:.08em; text-indent:.08em}
+  @media(max-width:560px){.event-banner{font-size:13.5px; letter-spacing:.14em; text-indent:.14em; padding:9px 10px}}
   header.site{position:sticky; top:0; z-index:30; background:rgba(28,17,8,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
   .nav{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; min-height:78px; padding:0}
   .brand{color:var(--gold-pale); text-decoration:none; line-height:1.25; display:flex; align-items:center; gap:12px}
@@ -1047,6 +1058,8 @@
   </div>
 </div>
 
+<div class="event-banner" role="note"><span class="star" aria-hidden="true">✦</span> 魔法牌活動頁面至 12/31 止 <span class="star" aria-hidden="true">✦</span></div>
+
 <header class="site">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="深寓 PROFOUND ROOM">
@@ -1141,7 +1154,7 @@
       <div class="orn">✦ ✦ ✦</div>
       <div class="en">NOVEMBER BOOKINGS · 2026.11</div>
       <h2>11 月接待數排名</h2>
-      <p>依 11 月接待數排序呈現前三名。點按大牌翻看牌背，按「查看資料」看師傅資料。<br>一個月限定魔法牌活動期間，18 位師傅化身舊式魔法牌，往下翻牌挑師傅。</p>
+      <p>依 11 月接待數排序呈現前三名。點按大牌翻看牌背，按「查看資料」看師傅資料。<br>魔法牌活動期間，18 位師傅化身舊式魔法牌，往下翻牌挑師傅。</p>
     </div>
     <div class="rank-grid" id="rankGrid"></div>
     <aside class="rank-policy" aria-label="排名與預約提醒">
@@ -1502,7 +1515,7 @@
       <p class="big">高雄 Gay SPA・男士按摩與放鬆空間</p>
       <p>無固定店址 · 高雄三民區與高雄車站周邊預約服務 · 採預約制<br>
       服務亦依師傅班表支援屏東市區與台南市區，非高雄地區僅提供外出到府服務；車站僅為距離計算起點，並非固定服務地址，請先透過官方 LINE 確認時段與安排。</p>
-      <p style="margin-top:14px">KAOHSIUNG · MEN'S SPA ✦ 一個月限定魔法牌活動預覽版，正式資訊以官網與官方 LINE 公布為準</p>
+      <p style="margin-top:14px">KAOHSIUNG · MEN'S SPA ✦ 魔法牌活動頁面至 12/31 止，正式資訊以官方 LINE 公布為準</p>
     </div>
   </div>
 </footer>
@@ -2312,13 +2325,14 @@
     "我已滿 18 歲，進入官網":"I am 18 or older — Enter","離開網站":"Leave this site",
     "回到深寓首頁":"Back to Profound Room home","主要網站導覽":"Main navigation",
     "深寓 PROFOUND ROOM logo":"Profound Room logo","深寓 PROFOUND ROOM":"Profound Room",
+    "魔法牌活動頁面至 12/31 止":"Magic card event page until Dec 31",
     "LINE 立即預約":"Book on LINE","LINE 立即預約 →":"Book on LINE →","✦ LINE 立即預約 ✦":"✦ Book on LINE ✦",
     "首頁":"Home","師傅團隊":"Therapists","空間介紹":"Space","每週班表":"Weekly Schedule",
     "價目方案":"Pricing","預約方式":"How to Book","FAQ 常見問題":"FAQ","Journal／旅程":"Journal","招募師傅":"Recruitment",
     "Adults Only｜18+　·　預約制男士按摩與私人放鬆空間":"Adults Only｜18+ · By-appointment men's massage and private relaxation space",
     "11 月接待數排名":"November Booking Ranking",
     "依 11 月接待數排序呈現前三名。點按大牌翻看牌背，按「查看資料」看師傅資料。":"The top three by November bookings. Tap a big card to see its back, or tap View profile for the therapist's details.",
-    "一個月限定魔法牌活動期間，18 位師傅化身舊式魔法牌，往下翻牌挑師傅。":"During the one-month magic-card event, all 18 therapists become vintage magic cards — scroll down and flip a card to choose.",
+    "魔法牌活動期間，18 位師傅化身舊式魔法牌，往下翻牌挑師傅。":"During the magic-card event, all 18 therapists become vintage magic cards — scroll down and flip a card to choose.",
     "排名與預約提醒":"Ranking and booking note",
     "先看排名，再看班表":"Check the ranking, then the schedule",
     "深寓接受預約需求，協助客人與合作師傅完成媒合及派單。排名只呈現 11 月紀錄，實際可預約時段以最新班表與客服確認為準。":"Profound Room takes booking requests and matches guests with partner therapists. The ranking reflects November records only; actual availability follows the latest schedule and confirmation from our team.",
@@ -2413,7 +2427,7 @@
     "高雄 Gay SPA・男士按摩與放鬆空間":"Kaohsiung Gay SPA · Men's Massage & Relaxation",
     "無固定店址 · 高雄三民區與高雄車站周邊預約服務 · 採預約制":"No fixed address · By-appointment service around Sanmin District & Kaohsiung Station, Kaohsiung",
     "服務亦依師傅班表支援屏東市區與台南市區，非高雄地區僅提供外出到府服務；車站僅為距離計算起點，並非固定服務地址，請先透過官方 LINE 確認時段與安排。":"Service also covers Pingtung City and Tainan City per therapist schedules; outside Kaohsiung, outcall only. Stations are distance reference points, not fixed service addresses — please confirm times and arrangements on our official LINE first.",
-    "KAOHSIUNG · MEN'S SPA ✦ 一個月限定魔法牌活動預覽版，正式資訊以官網與官方 LINE 公布為準":"KAOHSIUNG · MEN'S SPA ✦ One-month magic-card event preview — see the official site and LINE for final details",
+    "KAOHSIUNG · MEN'S SPA ✦ 魔法牌活動頁面至 12/31 止，正式資訊以官方 LINE 公布為準":"KAOHSIUNG · MEN'S SPA ✦ Magic card event page until Dec 31 — see our official LINE for final details",
     "命運牌結果":"Fate card result","抽到一張命運牌":"You drew a fate card",
     "牌背朝上，點一下揭曉是哪位師傅":"Face down — tap to reveal your therapist",
     "再抽一張":"Draw again","收下這張牌":"Keep this card",
@@ -2615,11 +2629,11 @@
     translating = true;
     document.documentElement.lang = currentLang === "en" ? "en" : "zh-Hant";
     document.title = currentLang === "en"
-      ? "Profound Room｜One-Month Magic-Card Event (Preview)"
+      ? "Profound Room｜Magic-Card Event"
       : ZH_TITLE;
     if (metaDesc){
       metaDesc.setAttribute("content", currentLang === "en"
-        ? "Profound Room one-month magic-card event preview: by-appointment men's massage and Gay SPA in Kaohsiung. All 18 therapists become vintage magic cards — flip a card to choose."
+        ? "Profound Room magic-card event: by-appointment men's massage and Gay SPA in Kaohsiung. All 18 therapists become vintage magic cards — flip a card to choose. Event page until Dec 31."
         : ZH_DESC);
     }
     document.querySelectorAll(".lang-switch button[data-lang]").forEach(function(btn){
