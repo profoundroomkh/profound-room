@@ -230,10 +230,15 @@
   /* ---------- cards (shared) ---------- */
   .tcard{perspective:1200px; aspect-ratio:5/12; container-type:inline-size; cursor:pointer; -webkit-tap-highlight-color:transparent; position:relative}
   .tcard:focus-visible{outline:2px solid var(--gold-soft); outline-offset:4px; border-radius:12px}
-  .tcard-inner{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .9s cubic-bezier(.22,.84,.3,1); will-change:transform}
+  .tcard-inner{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .6s cubic-bezier(.4,.08,.3,1)}
+  /* promote + freeze the spinning magic circle only while a card is
+     actually turning, so the phone rasters the heavy layered faces
+     once and just rotates the texture instead of repainting filters */
+  .tcard.flipping .tcard-inner,.big-card.flipping .big-inner{will-change:transform}
+  .flipping .lc-magic{animation-play-state:paused}
   .tcard.flipped .tcard-inner{transform:rotateY(180deg)}
   .face{
-    position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    position:absolute; inset:0; transform:translateZ(0); backface-visibility:hidden; -webkit-backface-visibility:hidden;
     border-radius:10px; overflow:hidden; color:var(--brown);
     background:
       radial-gradient(120% 85% at 50% 0%, rgba(255,250,232,.95), transparent 55%),
@@ -260,9 +265,11 @@
      for descendants that get their own compositing layer (the back's
      drop-shadowed magic-circle art, the translated 點按翻牌 hint), so a
      flipped card showed the mirrored back art overlaid on the front.
-     Swap visibility at the flip's midpoint (.45s of the .9s turn) so
-     only the face turned toward the viewer is ever painted. */
-  .tcard .face,.big-card .face{transition:visibility 0s linear .45s}
+     Swap visibility when the card is edge-on (.22s into the .6s turn,
+     where the easing crosses 90deg) so only the face turned toward
+     the viewer is ever painted. Keep this delay in sync with the
+     .tcard-inner/.big-inner transition above. */
+  .tcard .face,.big-card .face{transition:visibility 0s linear .22s}
   .tcard .face.front{visibility:hidden}
   .tcard.flipped .face.front{visibility:visible}
   .tcard.flipped .face.cover{visibility:hidden}
@@ -581,7 +588,7 @@
   .big-card{perspective:1200px; cursor:pointer; -webkit-tap-highlight-color:transparent}
   .big-card:focus-visible{outline:2px solid var(--gold-soft); outline-offset:4px; border-radius:18px}
   .big-inner{position:relative; width:100%; height:100%; transform-style:preserve-3d;
-    transition:transform .9s cubic-bezier(.22,.84,.3,1); will-change:transform}
+    transition:transform .6s cubic-bezier(.4,.08,.3,1)}
   .big-card.flipped .big-inner{transform:rotateY(180deg)}
   .big-card .face.big-back{transform:rotateY(180deg)}
   .big-card .rank-seal,.big-card .new-seal{transition:opacity .3s ease}
@@ -1900,6 +1907,7 @@
   function bindBigCards(){
     document.querySelectorAll(".big-card").forEach(function(card){
       function toggle(){
+        markFlipping(card);
         card.classList.toggle("flipped");
         card.setAttribute("aria-pressed", card.classList.contains("flipped") ? "true" : "false");
       }
@@ -1978,7 +1986,15 @@
   }).join("");
 
   /* ---------- flip ---------- */
+  function markFlipping(card){
+    card.classList.add("flipping");
+    window.clearTimeout(card._flipTimer);
+    card._flipTimer = window.setTimeout(function(){
+      card.classList.remove("flipping");
+    }, 650);
+  }
   function setFlipped(card, on){
+    if (card.classList.contains("flipped") !== on) markFlipping(card);
     card.classList.toggle("flipped", on);
     card.setAttribute("aria-pressed", on ? "true" : "false");
     card.setAttribute("aria-label", on ? card.getAttribute("data-revealed")
