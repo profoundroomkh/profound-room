@@ -246,6 +246,16 @@
   .face::before{content:""; position:absolute; inset:5px; border:1.6px solid #96702f; border-radius:7px; pointer-events:none; z-index:4}
   .face::after{content:""; position:absolute; inset:10px; border:1px solid rgba(168,127,61,.6); border-radius:5px; pointer-events:none; z-index:4}
   .face.front{transform:rotateY(180deg)}
+  /* deterministic hit-testing: don't rely on backface-visibility alone —
+     on some phone browsers the face turned away still intercepts taps,
+     which swallowed clicks on the front's 查看資料 button. Only the
+     face currently showing may receive pointer events. */
+  .tcard .face.front{pointer-events:none}
+  .tcard.flipped .face.front{pointer-events:auto}
+  .tcard.flipped .face.cover{pointer-events:none}
+  .big-card .face.big-back{pointer-events:none}
+  .big-card.flipped .face.big-back{pointer-events:auto}
+  .big-card.flipped .face:not(.big-back){pointer-events:none}
   .tcard:not(.flipped):hover .tcard-inner{transform:rotateY(-5deg) translateY(-3px)}
   .tcard.found .face.front{box-shadow:0 0 0 2.5px var(--gold-soft),0 18px 38px rgba(0,0,0,.65),inset 0 0 0 1px #a87f3d}
   .corner{position:absolute; width:34%; max-width:52px; aspect-ratio:1; color:#a87f3d; z-index:3; pointer-events:none}
@@ -479,7 +489,7 @@
   }
   .lc-ribbon-wrap{
     position:absolute; z-index:7; bottom:-6.5cqw; left:50%; transform:translateX(-50%);
-    width:123%; filter:drop-shadow(0 6px 9px rgba(96,56,8,.4));
+    width:123%; filter:drop-shadow(0 6px 9px rgba(96,56,8,.4)); pointer-events:none;
   }
   .lc-moon{
     position:absolute; z-index:2; top:-9.5cqw; left:50%; transform:translateX(-50%);
@@ -501,7 +511,7 @@
     clip-path:polygon(0 22%,2.5% 8%,10% 3%,28% .5%,50% 0,72% .5%,90% 3%,97.5% 8%,100% 22%,97.8% 50%,100% 78%,97.5% 92%,90% 97%,72% 99.5%,50% 100%,28% 99.5%,10% 97%,2.5% 92%,0 78%,2.2% 50%);
   }
   .lc .front-foot{
-    flex:none; margin-top:11.5cqw; padding:0; width:100%;
+    flex:none; margin-top:11.5cqw; padding:0; width:100%; position:relative; z-index:8;
     display:flex; align-items:flex-start; justify-content:center; flex-wrap:wrap; gap:8px;
   }
   .lc .front-foot .price{flex:1 1 100%; text-align:center; font-size:clamp(12px,5.6cqw,15px); line-height:1.35; color:#6b4d20; white-space:nowrap}
@@ -2268,7 +2278,8 @@
     document.getElementById("detailClose").focus();
   }
   document.addEventListener("click", function(e){
-    var btn = e.target.closest("[data-detail]");
+    var el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    var btn = el && el.closest ? el.closest("[data-detail]") : null;
     if (btn) openDetail(btn.getAttribute("data-detail"));
   });
   document.getElementById("detailClose").addEventListener("click", function(){
