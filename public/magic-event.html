@@ -217,7 +217,7 @@
   .divider span{color:var(--gold); font-size:14px}
 
   /* ---------- cards (shared) ---------- */
-  .tcard{perspective:1200px; aspect-ratio:5/11; container-type:inline-size; cursor:pointer; -webkit-tap-highlight-color:transparent; position:relative}
+  .tcard{perspective:1200px; aspect-ratio:5/12; container-type:inline-size; cursor:pointer; -webkit-tap-highlight-color:transparent; position:relative}
   .tcard:focus-visible{outline:2px solid var(--gold-soft); outline-offset:4px; border-radius:12px}
   .tcard-inner{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .9s cubic-bezier(.22,.84,.3,1); will-change:transform}
   .tcard.flipped .tcard-inner{transform:rotateY(180deg)}
@@ -314,7 +314,7 @@
     .name-row,.ribbon-row{grid-template-columns:13px minmax(0,1fr) 13px; gap:1px}
   }
   /* static big card (ranking / new therapist): front shown, no flip */
-  .big-card{position:relative; aspect-ratio:5/11; container-type:inline-size}
+  .big-card{position:relative; aspect-ratio:5/11.7; container-type:inline-size}
   .big-card .face{position:absolute}
 
   /* ---------- long magic card: orange-gold aged border, cream inner frame,
@@ -352,7 +352,7 @@
     box-shadow:inset 0 0 0 3px rgba(255,252,238,.5), inset 0 1px 3px rgba(255,255,255,.7),
       inset 0 -8px 18px rgba(160,116,58,.3), inset 0 0 30px rgba(160,116,58,.34),
       0 1px 0 rgba(255,238,186,.55);
-    padding:11cqw 8cqw 3.5cqw; display:flex; flex-direction:column;
+    padding:11cqw 6cqw 3.5cqw; display:flex; flex-direction:column;
   }
   .lc-painting{
     position:relative; flex:1; min-height:0; border-radius:11px;
@@ -490,30 +490,28 @@
     clip-path:polygon(0 22%,2.5% 8%,10% 3%,28% .5%,50% 0,72% .5%,90% 3%,97.5% 8%,100% 22%,97.8% 50%,100% 78%,97.5% 92%,90% 97%,72% 99.5%,50% 100%,28% 99.5%,10% 97%,2.5% 92%,0 78%,2.2% 50%);
   }
   .lc .front-foot{
-    flex:none; min-height:19cqw; margin-top:11.5cqw; padding:0; width:100%;
-    display:flex; align-items:flex-start; justify-content:center; flex-wrap:wrap; gap:2cqw 2.5cqw;
+    flex:none; margin-top:11.5cqw; padding:0; width:100%;
+    display:flex; align-items:flex-start; justify-content:center; flex-wrap:wrap; gap:8px;
   }
-  .lc .front-foot .price{flex:1 1 100%; text-align:center; font-size:5.6cqw; color:#6b4d20; white-space:nowrap}
-  .lc .front-foot .price b{font-family:Cinzel,serif; font-size:6.4cqw; color:var(--brown-deep)}
+  .lc .front-foot .price{flex:1 1 100%; text-align:center; font-size:clamp(12px,5.6cqw,15px); line-height:1.35; color:#6b4d20; white-space:nowrap}
+  .lc .front-foot .price b{font-family:Cinzel,serif; font-size:clamp(13.5px,6.4cqw,17px); color:var(--brown-deep)}
   .lc .front-foot .price.straight{color:var(--wine); font-weight:700}
   .lc .front-foot .price.straight b{color:var(--wine)}
-  .lc .front-foot a.book,.lc .front-foot button.info{
-    flex:1 1 0; min-width:0; min-height:10cqw; padding:2cqw 1cqw; border-radius:999px;
-    display:inline-flex; align-items:center; justify-content:center; white-space:nowrap;
-    font-size:5.6cqw; font-weight:700; letter-spacing:.04em; font-family:inherit; cursor:pointer;
-  }
-  .lc .front-foot a.book{
-    text-decoration:none; color:var(--cream); border:1px solid rgba(138,90,29,.8);
-    background:linear-gradient(180deg,#a83a2c,var(--wine) 62%,var(--wine-deep));
-    box-shadow:0 4px 10px rgba(87,21,17,.38), inset 0 1px 0 rgba(255,238,200,.45);
-  }
+  /* single full-width profile button: at least 48px tall so it is easy
+     to tap on phones even on the small ranking cards */
   .lc .front-foot button.info{
-    color:#6b4d20; border:1px solid rgba(168,127,61,.75);
-    background:linear-gradient(180deg,rgba(255,252,238,.85),rgba(240,223,186,.6));
-    box-shadow:0 3px 8px rgba(120,85,40,.28), inset 0 1px 0 rgba(255,255,255,.7);
+    flex:1 1 100%; width:100%; min-width:0; min-height:48px; padding:12px 10px; border-radius:999px;
+    display:inline-flex; align-items:center; justify-content:center; white-space:nowrap;
+    font-size:clamp(15px,7cqw,18px); font-weight:700; letter-spacing:.14em; text-indent:.14em;
+    font-family:inherit; cursor:pointer;
+    color:var(--cream); border:1px solid rgba(138,90,29,.85);
+    background:linear-gradient(180deg,#a83a2c,var(--wine) 62%,var(--wine-deep));
+    box-shadow:0 5px 12px rgba(87,21,17,.4), inset 0 1px 0 rgba(255,238,200,.45);
   }
-  html[lang="en"] .lc .front-foot .price{font-size:5cqw}
-  html[lang="en"] .lc .front-foot a.book,html[lang="en"] .lc .front-foot button.info{font-size:4.7cqw}
+  .lc .front-foot button.info:active{transform:translateY(1px)}
+  html[lang="en"] .lc .front-foot .price{font-size:clamp(10.5px,5cqw,13px)}
+  html[lang="en"] .lc .front-foot .price b{font-size:clamp(12px,5.8cqw,15px)}
+  html[lang="en"] .lc .front-foot button.info{font-size:clamp(13px,5.6cqw,16px);letter-spacing:.04em;text-indent:.04em}
   /* card back (all cards share it): aged cream-gold border, deep-red field,
      gold oval magic circle with a sun at its centre, crescent moon upper
      left, eight-point stars on the four corners — original ornament in the
@@ -583,12 +581,15 @@
     .rank-seal small{font-size:5.5px;letter-spacing:.14em}
     .rank-grid .lc-ribbon{font-size:8.2cqw}
     .rank-grid .lc-glyph{font-size:11cqw}
-    .rank-grid .lc .front-foot .price{font-size:7cqw}
-    .rank-grid .lc .front-foot .price b{font-size:7.6cqw}
-    .rank-grid .lc .front-foot a.book,.rank-grid .lc .front-foot button.info{font-size:7cqw;min-height:13cqw}
+    .rank-grid .big-card{aspect-ratio:5/12.9}
+    .rank-grid .lc .front-foot{gap:7px}
+    .rank-grid .lc .front-foot .price{font-size:10px}
+    .rank-grid .lc .front-foot .price b{font-size:11px}
+    .rank-grid .lc .front-foot button.info{font-size:15px;min-height:48px;padding:12px 4px;letter-spacing:.1em;text-indent:.1em}
     .rank-grid .lc-back-hint{font-size:7cqw}
-    html[lang="en"] .rank-grid .lc .front-foot .price{font-size:5.6cqw}
-    html[lang="en"] .rank-grid .lc .front-foot a.book,html[lang="en"] .rank-grid .lc .front-foot button.info{font-size:5.2cqw}
+    html[lang="en"] .rank-grid .lc .front-foot .price{font-size:9px;white-space:normal;line-height:1.3}
+    html[lang="en"] .rank-grid .lc .front-foot .price b{font-size:10.5px}
+    html[lang="en"] .rank-grid .lc .front-foot button.info{font-size:12px;letter-spacing:.02em;text-indent:.02em}
     html[lang="en"] .rank-grid .lc-back-hint{font-size:5.6cqw}
   }
   @media(max-width:380px){
@@ -1784,7 +1785,6 @@
           '<div class="ribbon lc-ribbon">' + t.en + "／" + t.zh + '</div></div>' +
       '</div>' +
       '<div class="front-foot">' + priceHTML +
-        '<a class="book" href="' + LINE + '" target="_blank" rel="noopener">約 ' + t.en + '</a>' +
         '<button class="info" type="button" data-detail="' + t.en + '">查看資料</button></div>' +
     '</div></div>';
   }
