@@ -602,6 +602,12 @@
     transition:transform .6s cubic-bezier(.4,.08,.3,1)}
   .big-card.flipped .big-inner{transform:rotateY(180deg)}
   .big-card .face.big-back{transform:rotateY(180deg)}
+  /* November top-three ranking cards start face-up on page load:
+     therapist photo, glyph, name, price and profile button are
+     visible immediately; tapping still flips to the back and back. */
+  .rank-grid .big-card.rank-open:not(.flipped) .big-inner{transform:none}
+  .rank-grid .big-card.rank-open:not(.flipped) .face:not(.big-back){visibility:visible;pointer-events:auto}
+  .rank-grid .big-card.rank-open:not(.flipped) .face.big-back{visibility:hidden;pointer-events:none}
   .big-card .rank-seal,.big-card .new-seal{transition:opacity .3s ease}
   .big-card.flipped .rank-seal,.big-card.flipped .new-seal{opacity:0; pointer-events:none}
   .rank-seal{
@@ -1916,8 +1922,8 @@
         frontHTML(t) +
       '</div></div>';
   }
-  function bigCardHTML(t, sealHTML){
-    return '<div class="big-card" tabindex="0" role="button" aria-pressed="false"' +
+  function bigCardHTML(t, sealHTML, extraCls){
+    return '<div class="big-card' + (extraCls ? " " + extraCls : "") + '" tabindex="0" role="button" aria-pressed="false"' +
       ' aria-label="' + t.en + "／" + t.zh + '大牌，點按翻看牌背">' + (sealHTML || "") +
       '<div class="big-inner">' +
         frontHTML(t).replace('class="face front lc"', 'class="face lc"') +
@@ -1945,12 +1951,14 @@
     });
   }
 
-  /* ranking: November top 3 as big cards */
+  /* ranking: November top 3 as big cards, face-up from page load
+     (rank-open); tapping flips to the shared card back and back.
+     The wall cards below still start face-down. */
   var rankGrid = document.getElementById("rankGrid");
   rankGrid.innerHTML = ["Jeph","Dylan","Owen"].map(function(en, idx){
     var t = byEn(en);
     var seal = '<div class="rank-seal" aria-label="11 月接待數排名第 ' + (idx + 1) + ' 名"><b>0' + (idx + 1) + '</b><small>RANK</small></div>';
-    return bigCardHTML(t, seal);
+    return bigCardHTML(t, seal, "rank-open");
   }).join("");
 
   /* new therapist: Rex's big card (black silhouette) fronts the Discover
