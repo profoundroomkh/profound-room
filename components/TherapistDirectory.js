@@ -313,7 +313,7 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
                 <span>{therapist.age}歲</span>
               </p>
               <p className={styles.detailsLine}>
-                {therapist.role}
+                角色：{therapist.role}
                 {therapist.size && <span>｜ {therapist.size}</span>}
               </p>
               {therapist.supportPeriod && (
