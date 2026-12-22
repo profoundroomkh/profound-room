@@ -206,6 +206,7 @@ const allTherapists = [
   {
     id: 'raven',
     name: 'Raven／雷文',
+    isPublished: false,
     isNew: false,
     status: 'available',
     height: 166,
