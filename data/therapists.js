@@ -127,6 +127,7 @@ const allTherapists = [
     id: 'andy',
     name: 'Andy／安迪',
     category: 'straight',
+    isPublished: false,
     isNew: false,
     status: 'paused',
     bookingPaused: true,
@@ -290,6 +291,7 @@ const allTherapists = [
   {
     id: 'noah',
     name: 'Noah／諾亞',
+    isPublished: false,
     isNew: false,
     status: 'paused',
     height: 175,
