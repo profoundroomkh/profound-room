@@ -1692,7 +1692,7 @@
   /* All 16 therapist photos are embedded as data URIs so this single HTML
      file shows them anywhere it is opened or exported (the official site
      loads this file standalone, with no image folder beside it).
-     Noah's embedded photo is the face-pixelated mosaic version; Dylan's is
+     Dylan's embedded photo is
      his original photo (no cutout); Lucian's is his second photo.
      Rex's is the black silhouette as a transparent cutout like the
      others — his real photo goes up solely when the owner gives the
@@ -1822,10 +1822,10 @@
      the whole figure always fits inside the frame (see .lc-photo rules):
      full = full-length figure standing above the ribbon (Lucian's rock
      photo included; his shins end behind the ribbon), wide = upper-body
-     raised, noah = scaled-up selfie raised above the ribbon, mist-faded */
+     raised and mist-faded */
   var FULL = {Jeph:1, Owen:1, Max:1, Lucian:1};
   var WIDE_TALL = {Kai:1, Ansel:1, Hugo:1};
-  var WIDE = {Manson:1, Oni:1, Andy:1, Raven:1, Odin:1};
+  var WIDE = {Manson:1, Oni:1, Odin:1};
 
   function frontHTML(t){
     var priceHTML = t.straight
@@ -1833,7 +1833,6 @@
       : '<span class="price">指定 <b>NT$ 2,200</b> 起</span>';
     var kind = t.en === "Rex" ? "cutout rex"
       : t.en === "Dylan" ? "photo"
-      : t.en === "Noah" ? "cutout noah"
       : FULL[t.en] ? "cutout full"
       : WIDE_TALL[t.en] ? "cutout wide tall"
       : WIDE[t.en] ? "cutout wide" : "cutout";
