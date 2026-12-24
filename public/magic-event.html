@@ -460,19 +460,6 @@
   .lc-painting.cutout.wide.tall .lc-photo{bottom:6%}
   /* head-and-shoulders / horizontal figures: centred in the upper-middle, never sunk */
   .lc-painting.cutout.center .lc-photo{bottom:30%}
-  /* Noah (user-supplied clear beach selfie, cut out): upper-body shot
-     scaled up and raised so the head sits in the upper-middle below
-     the sun like the other wide cards; the torso ends above the
-     ribbon and dissolves into the purple mist instead of a hard
-     straight cut, so it doesn't look like it's floating. His head
-     centre is ~30% across the cutout, so anchor that point at 46%
-     of the painting width. */
-  .lc-painting.cutout.noah .lc-photo{
-    left:46%; bottom:13%; width:142%; max-width:none; max-height:none;
-    transform:translateX(-30%);
-    -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99.5%);
-    mask-image:linear-gradient(180deg,#000 80%,transparent 99.5%);
-  }
   /* Dylan: no cutout (his cutout edges looked wrong) — the original
      official photo fills the whole painting, head complete below the sun */
   .lc-painting.photo .lc-photo{
