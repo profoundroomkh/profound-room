@@ -1931,13 +1931,14 @@
     });
   }
 
-  /* ranking: November top 3 as big cards, face-up from page load
+  /* ranking: November top 4 as big cards, face-up from page load
      (rank-open); tapping flips to the shared card back and back.
      The wall cards below still start face-down. */
   var rankGrid = document.getElementById("rankGrid");
-  rankGrid.innerHTML = ["Dylan","Owen"].map(function(en, idx){
+  rankGrid.innerHTML = ["Dylan","Owen","Hale"].map(function(en, idx){
     var t = byEn(en);
-    var seal = '<div class="rank-seal" aria-label="11 月接待數排名第 ' + (idx + 1) + ' 名"><b>0' + (idx + 1) + '</b><small>RANK</small></div>';
+    var rank = idx + 2;
+    var seal = '<div class="rank-seal" aria-label="11 月接待數排名第 ' + rank + ' 名"><b>0' + rank + '</b><small>RANK</small></div>';
     return bigCardHTML(t, seal, "rank-open");
   }).join("");
 

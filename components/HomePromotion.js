@@ -15,22 +15,31 @@ function openProfile(therapistId) {
 
 const novemberTopTherapists = [
   {
-    rank: '01',
+    rank: '02',
     id: 'dylan',
     name: 'Dylan／迪倫',
     image: '/images/therapist-Dylan-1.JPG',
-    alt: '11 月接待數排名第一 Dylan／迪倫照片',
+    alt: '11 月接待數排名第二 Dylan／迪倫照片',
     kicker: '接待數排名',
-    summary: '11 月接待數排名第一。點擊查看師傅資料與照片。',
+    summary: '11 月接待數排名第二。點擊查看師傅資料與照片。',
   },
   {
-    rank: '02',
+    rank: '03',
     id: 'owen',
     name: 'Owen／歐文',
     image: '/images/therapist-Owen-1.webp',
-    alt: '11 月接待數排名第二 Owen／歐文照片',
+    alt: '11 月接待數排名第三 Owen／歐文照片',
     kicker: '接待數排名',
-    summary: '11 月接待數排名第二。點擊查看師傅資料與照片。',
+    summary: '11 月接待數排名第三。點擊查看師傅資料與照片。',
+  },
+  {
+    rank: '04',
+    id: 'hale',
+    name: 'Hale／海爾',
+    image: '/images/therapist-Hale-1.JPG',
+    alt: '11 月接待數排名第四 Hale／海爾照片',
+    kicker: '接待數排名',
+    summary: '11 月接待數排名第四。點擊查看師傅資料與照片。',
   },
 ]
 
@@ -42,7 +51,7 @@ export default function HomePromotion() {
           <p className={styles.eyebrow}>NOVEMBER BOOKINGS · 2026.11</p>
           <h2 id="top-three-title">11 月接待數排名</h2>
           <p className={styles.lead}>
-            依 11 月接待數排序呈現前三名。點擊師傅縮圖即可查看個人資料卡。
+            依 11 月接待數排序呈現前四名。點擊師傅縮圖即可查看個人資料卡。
           </p>
         </header>
 
@@ -64,7 +73,7 @@ export default function HomePromotion() {
                   src={therapist.image}
                   alt={therapist.alt}
                   fill
-                  priority={therapist.rank === '01'}
+                  priority={therapist.rank === '02'}
                   sizes="(max-width: 680px) 88vw, (max-width: 1000px) 31vw, 360px"
                 />
               </figure>
