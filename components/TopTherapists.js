@@ -65,18 +65,6 @@ const lucianTherapists = [
     kicker: 'NEW THERAPIST',
     description: <>168／60／30<br />不分<br />精實體態•按摩技巧熟練</>,
   },
-  {
-    id: 'jeff',
-    rank: 'NEW',
-    name: 'Jeph',
-    chineseName: '哲夫',
-    images: [
-      '/images/therapist-Jeph-cutout.webp',
-      '/images/therapist-Jeff-2.jpg',
-    ],
-    kicker: 'NEW THERAPIST',
-    description: <>181／78／25<br />不分・15/4.5<br />互動感極佳・三性接待・女性亦可接待</>,
-  },
 ]
 
 function openProfile(event, therapistId) {
@@ -131,7 +119,7 @@ export default function TopTherapists() {
         <div className={styles.rule} aria-hidden="true"><span>{isLucianColumn ? 'NEW FACE' : isFlashPeriod ? 'LIMITED' : 'TOP 3'}</span></div>
         <p className={styles.lead}>
           {isLucianColumn
-            ? '認識新加入的 Lucian／路西恩與 Jeph／哲夫，查看照片與師傅資料。'
+            ? '認識新加入的 Lucian／路西恩，查看照片與師傅資料。'
             : isFlashPeriod
               ? '10/17（六）單日支援，週五先行曝光，預約前請先確認支援時段。'
               : '本月人氣排名，先看熱門師傅，再依班表安排你的放鬆時間。'}
@@ -145,7 +133,7 @@ export default function TopTherapists() {
             <div className={`${styles.photoWrap} ${styles[therapist.id]} ${therapist.images ? styles.photoGrid : ''}`}>
               {(therapist.images || [therapist.image]).map((image, imageIndex) => (
                 <div
-                  className={`${styles.photoCell} ${isLucianColumn ? (imageIndex === 0 ? styles.lucianHeroPhoto : styles.lucianInsetPhoto) : ''} ${therapist.id === 'jeff' && imageIndex === 0 ? styles.jephCutoutPhoto : ''}`}
+                  className={`${styles.photoCell} ${isLucianColumn ? (imageIndex === 0 ? styles.lucianHeroPhoto : styles.lucianInsetPhoto) : ''}`}
                   key={image}
                 >
                   <Image

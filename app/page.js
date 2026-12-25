@@ -84,10 +84,9 @@ export default function Home() {
           </p>
           <h2>師傅陣容</h2>
           <p>
-            深寓目前有 19 位合作師傅：Jeph／哲夫、Dylan／迪倫、Owen／歐文、Manson／曼森、
-            Lucian／路西恩、Oni／歐尼、Kai／凱、Milo／米洛、Hugo／雨果、Noah／諾亞、
-            Odin／奧丁、Andy／安迪、Hale／海爾、Ansel／安索、Raven／雷文、Max／麥斯、
-            Alan／艾倫、Alpha／阿法、Rex／雷克斯。官網首頁可翻牌查看每位師傅的照片、身材資料與本週班表。
+            深寓目前有 15 位合作師傅：Dylan／迪倫、Owen／歐文、Manson／曼森、Lucian／路西恩、
+            Oni／歐尼、Kai／凱、Milo／米洛、Hugo／雨果、Odin／奧丁、Hale／海爾、Ansel／安索、
+            Max／麥斯、Alan／艾倫、Alpha／阿法、Rex／雷克斯。官網首頁可翻牌查看每位師傅的照片、身材資料與本週班表。
           </p>
           <h2>100 分鐘按摩方案與價格</h2>
           <p>

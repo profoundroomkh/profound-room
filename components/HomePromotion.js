@@ -16,30 +16,21 @@ function openProfile(therapistId) {
 const novemberTopTherapists = [
   {
     rank: '01',
-    id: 'jeph',
-    name: 'Jeph／哲夫',
-    image: '/images/therapist-Jeph-cutout.webp',
-    alt: '11 月接待數排名第一 Jeph／哲夫照片',
+    id: 'dylan',
+    name: 'Dylan／迪倫',
+    image: '/images/therapist-Dylan-1.JPG',
+    alt: '11 月接待數排名第一 Dylan／迪倫照片',
     kicker: '接待數排名',
     summary: '11 月接待數排名第一。點擊查看師傅資料與照片。',
   },
   {
     rank: '02',
-    id: 'dylan',
-    name: 'Dylan／迪倫',
-    image: '/images/therapist-Dylan-1.JPG',
-    alt: '11 月接待數排名第二 Dylan／迪倫照片',
-    kicker: '接待數排名',
-    summary: '11 月接待數排名第二。點擊查看師傅資料與照片。',
-  },
-  {
-    rank: '03',
     id: 'owen',
     name: 'Owen／歐文',
     image: '/images/therapist-Owen-1.webp',
-    alt: '11 月接待數排名第三 Owen／歐文照片',
+    alt: '11 月接待數排名第二 Owen／歐文照片',
     kicker: '接待數排名',
-    summary: '11 月接待數排名第三。點擊查看師傅資料與照片。',
+    summary: '11 月接待數排名第二。點擊查看師傅資料與照片。',
   },
 ]
 
@@ -68,7 +59,7 @@ export default function HomePromotion() {
                 <span>{therapist.rank}</span>
                 <h3>{therapist.name}</h3>
               </div>
-              <figure className={`${styles.offerPoster} ${therapist.id === 'jeph' ? styles.jephPoster : ''}`}>
+              <figure className={styles.offerPoster}>
                 <Image
                   src={therapist.image}
                   alt={therapist.alt}
