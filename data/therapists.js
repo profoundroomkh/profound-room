@@ -23,6 +23,7 @@ const allTherapists = [
     id: 'jeff',
     name: 'Jeph／哲夫',
     isNewest: true,
+    isPublished: false,
     isNew: true,
     status: 'available',
     height: 181,
