@@ -91,6 +91,7 @@ const allTherapists = [
   {
     id: 'hugo',
     name: 'Hugo／雨果',
+    isPublished: false,
     isNew: false,
     status: 'available',
     height: 175,
