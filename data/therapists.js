@@ -176,8 +176,8 @@ const allTherapists = [
     size: '15/5',
     specialty: '深度放鬆・手感細膩・持有台灣運動保健協會運動按摩技術員證照',
     images: [
-      '/images/therapist-Odin-cutout.webp',
-      '/images/therapist-Odin-2.JPG',
+      '/images/therapist-Odin-20261228-1.jpg',
+      '/images/therapist-Odin-20261228-2.jpg',
       '/images/therapist-Odin-certificate.jpg',
     ],
     imageAlts: [
