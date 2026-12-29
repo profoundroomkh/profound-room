@@ -41,6 +41,7 @@ const allTherapists = [
   {
     id: 'lucian',
     name: 'Lucian／路西恩',
+    isExclusive: true,
     isNewest: true,
     isNew: true,
     status: 'available',
@@ -243,6 +244,7 @@ const allTherapists = [
   {
     id: 'milo',
     name: 'Milo／米洛',
+    isExclusive: true,
     isNew: false,
     status: 'paused',
     height: 174,
@@ -260,6 +262,7 @@ const allTherapists = [
   {
     id: 'owen',
     name: 'Owen／歐文',
+    isExclusive: true,
     isNew: false,
     status: 'paused',
     height: 166,
@@ -312,6 +315,7 @@ const allTherapists = [
   {
     id: 'ansel',
     name: 'Ansel／安索',
+    isExclusive: true,
     isNew: false,
     status: 'paused',
     bookingPaused: true,
@@ -330,6 +334,7 @@ const allTherapists = [
   {
     id: 'bart',
     name: 'Alpha／阿法',
+    isExclusive: true,
     serviceArea: '屏東市區',
     isNew: false,
     status: 'available',

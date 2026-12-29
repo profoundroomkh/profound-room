@@ -294,6 +294,7 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
                 <h3>{therapist.name}</h3>
                 <span>VIEW PROFILE</span>
               </div>
+              {therapist.isExclusive && <span className={styles.exclusiveBadge}>深寓獨家</span>}
               <p className={styles.specialty}>{therapist.specialty}</p>
               {therapist.serviceArea && (
                 <p className={styles.serviceArea}>
@@ -439,6 +440,7 @@ export default function TherapistDirectory({ showDirectory = true, initialSchedu
                 {selected.isNew ? 'NEW THERAPIST' : 'THERAPIST PROFILE'}
               </p>
               <h3 id="therapist-dialog-title">{selected.name}</h3>
+              {selected.isExclusive && <span className={styles.exclusiveBadge}>深寓獨家</span>}
               <p className={styles.modalSpecialty}>{selected.specialty}</p>
 
               <dl className={styles.profileData}>

@@ -356,6 +356,22 @@
   letter-spacing: 0.14em;
 }
 
+.exclusiveBadge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 12px;
+  padding: 4px 11px;
+  border: 1px solid rgba(216, 185, 138, 0.6);
+  border-radius: 999px;
+  background: rgba(185, 151, 125, 0.12);
+  color: #e3c491;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+}
+
 .specialty {
   min-height: 24px;
   margin: 11px 0 18px;

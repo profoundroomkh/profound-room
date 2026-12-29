@@ -117,6 +117,7 @@ export default function MonthlyNewTherapist({ anchorId = 'therapists', scheduleW
             <h3>{therapist.name}</h3>
             <span>{availabilityLabel}</span>
           </div>
+          {therapist.isExclusive && <span className={styles.exclusiveBadge}>深寓獨家</span>}
           <p className={styles.specialty}>{therapist.specialty}</p>
           <div className={styles.metrics}>
             <span>{therapist.height} cm</span>
