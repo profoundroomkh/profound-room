@@ -50,6 +50,57 @@
   color: #d8c6b4;
 }
 
+.countdown {
+  margin: 22px auto 0;
+}
+
+.countdownLabel {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: #c9a86a;
+}
+
+.countdownUnits {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.countdownUnit {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 58px;
+  justify-content: center;
+  padding: 8px 10px;
+  border: 1px solid rgba(212, 175, 110, 0.38);
+  border-radius: 10px;
+  background: rgba(10, 8, 4, 0.42);
+}
+
+.countdownUnit strong {
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #e8c98a;
+  text-shadow: 0 0 16px rgba(232, 201, 138, 0.4);
+}
+
+.countdownUnit small {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #d8c6b4;
+}
+
+@media (max-width: 420px) {
+  .countdownUnits { gap: 7px; }
+  .countdownUnit { min-width: 52px; padding: 7px 8px; }
+  .countdownUnit strong { font-size: 22px; }
+}
+
 .divider {
   display: flex;
   align-items: center;

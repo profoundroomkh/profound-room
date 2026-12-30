@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import styles from './NewYearFireworks.module.css'
 
 // 跨年限定（1/1 換新年版、1/7 還原時移除本元件與 page.js 的引用即可）
@@ -14,8 +14,29 @@ const BURSTS = [
 ]
 const COLORS = ['#e8c98a', '#d4af6e', '#f2e1d0', '#c9a86a', '#e6b8a2', '#9fb8c8']
 
+const TARGET = Date.parse('2027-01-01T00:00:00+08:00') // Asia/Taipei 跨年時刻
+
+function remaining() {
+  const diff = TARGET - Date.now()
+  if (diff <= 0) return null
+  const s = Math.floor(diff / 1000)
+  return {
+    days: Math.floor(s / 86400),
+    hours: Math.floor((s % 86400) / 3600),
+    minutes: Math.floor((s % 3600) / 60),
+    seconds: s % 60,
+  }
+}
+
 export default function NewYearFireworks() {
   const canvasRef = useRef(null)
+  const [countdown, setCountdown] = useState(null)
+
+  useEffect(() => {
+    setCountdown(remaining())
+    const timer = setInterval(() => setCountdown(remaining()), 1000)
+    return () => clearInterval(timer)
+  }, [])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -176,6 +197,24 @@ export default function NewYearFireworks() {
         <p className={styles.eyebrow}>HAPPY NEW YEAR · 2027</p>
         <h2 className={styles.title}>新年快樂</h2>
         <p className={styles.sub}>跨年夜，陪你好好放鬆迎新年</p>
+        {countdown && (
+          <div className={styles.countdown} role="timer" aria-label="距離 2027 跨年倒數">
+            <p className={styles.countdownLabel}>距離 2027 還有</p>
+            <div className={styles.countdownUnits}>
+              {[
+                [countdown.days, '天'],
+                [countdown.hours, '時'],
+                [countdown.minutes, '分'],
+                [countdown.seconds, '秒'],
+              ].map(([value, unit]) => (
+                <span key={unit} className={styles.countdownUnit}>
+                  <strong>{String(value).padStart(2, '0')}</strong>
+                  <small>{unit}</small>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
         <div className={styles.divider} aria-hidden="true"><span /></div>
       </div>
     </section>
