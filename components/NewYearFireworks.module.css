@@ -1,13 +1,16 @@
 .banner {
   position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  box-sizing: border-box;
   overflow: hidden;
   text-align: center;
   /* 上半留給煙火綻放，文字落在下半，照預覽圖比例 */
   padding: clamp(150px, 42vw, 210px) 20px 46px;
   background:
     radial-gradient(ellipse 90% 60% at 50% 108%, rgba(212, 175, 110, 0.18), transparent 60%),
-    linear-gradient(180deg, #0a1226 0%, #0d1526 38%, #171008 80%, #050505 100%);
-  border-bottom: 1px solid rgba(212, 175, 110, 0.28);
+    linear-gradient(180deg, #131313 0%, #0a1226 12%, #0d1526 42%, #171008 78%, #131313 100%);
 }
 
 .canvas {
@@ -118,4 +121,16 @@
   background: #d4af6e;
   transform: rotate(45deg);
   flex: none;
+}
+
+/* 底部漸層：融進首頁底色 #131313，無縫接續 */
+.banner::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 140px;
+  background: linear-gradient(180deg, transparent 0%, rgba(19, 19, 19, 0.55) 55%, #131313 100%);
+  pointer-events: none;
 }
