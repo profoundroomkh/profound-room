@@ -14,7 +14,7 @@ function openProfile(therapistId) {
 
 const newTherapists = [
   { badge: 'NEW', id: 'manson', name: 'Manson／曼森', image: '/images/therapist-Manson-3.webp', alt: '新師 Manson／曼森照片' },
-  { badge: 'NEW', id: 'lucian', name: 'Lucian／路西恩', image: '/images/therapist-Lucian-1.JPG', alt: '新師 Lucian／路西恩照片' },
+  { badge: 'NEW', id: 'lucian', name: 'Lucian／路西恩', image: '/images/therapist-Lucian-1.JPG', pos: 'center 88%', alt: '新師 Lucian／路西恩照片' },
   { badge: 'NEW', id: 'hale', name: 'Hale／海爾', image: '/images/therapist-Hale-1.JPG', alt: '新師 Hale／海爾照片' },
 ]
 
@@ -36,7 +36,7 @@ function PhotoGrid({ items }) {
           aria-label={`查看 ${t.name} 的個人資料卡`}
         >
           <figure className={styles.rankPhoto}>
-            <Image src={t.image} alt={t.alt} fill sizes="(max-width: 680px) 30vw, 200px" />
+            <Image src={t.image} alt={t.alt} fill sizes="(max-width: 680px) 30vw, 200px" style={t.pos ? { objectPosition: t.pos } : undefined} />
             {t.badge && <span className={styles.rankBadge}>{t.badge}</span>}
           </figure>
           <span className={styles.rankName}>{t.name}</span>

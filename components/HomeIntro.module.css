@@ -23,3 +23,4 @@
 .columnLink{color:#918d85;text-decoration:none}
 .columnLink:hover{color:#cbb493}
 @media(min-width:900px){.columns{grid-template-columns:1fr 1fr 1fr}.rankGrid{gap:10px}.rankName{font-size:13px;padding:8px 8px 0}}
+.rankName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
