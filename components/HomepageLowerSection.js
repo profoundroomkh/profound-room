@@ -36,7 +36,7 @@ export const homepageFaqs = [
   },
   {
     question: '第一次預約男士按摩要怎麼開始？',
-    answer: '先加深寓官方 LINE，提供想預約的日期、時間、服務地區與方案需求。客服會協助確認合作師傅、可預約時段及服務地點，確認完成後再依指引前往。',
+    answer: '先加入深寓官方 LINE，點選圖文選單「預約」進入線上預約系統，選好日期、師傅與時段，填資料送出申請。確認後會收到 LINE 確認通知與集合點，提前五分鐘到即可。',
   },
   {
     question: '深寓接受現場直接到訪嗎？',
@@ -119,17 +119,28 @@ export default function HomepageLowerSection() {
           </li>
           <li>
             <span className={styles.stepNumber}>02</span>
-            <strong>提供日期與時段</strong>
+            <strong>點選單「預約」，進入線上預約系統</strong>
           </li>
           <li>
             <span className={styles.stepNumber}>03</span>
-            <strong>客服確認時段</strong>
+            <strong>選日期、師傅與時段，填資料送出申請</strong>
           </li>
           <li>
             <span className={styles.stepNumber}>04</span>
-            <strong>取得詳細位置</strong>
+            <strong>收到 LINE 確認通知與集合點，提前五分鐘到</strong>
           </li>
         </ol>
+
+        <figure className={styles.flowGuide}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/booking-flow-guide.svg"
+            alt="深寓預約流程圖解：01 加入官方 LINE、02 點選單預約進入線上預約系統、03 選日期師傅與時段填資料送出申請、04 收到 LINE 確認通知與集合點提前五分鐘到"
+            width={1600}
+            height={900}
+            loading="lazy"
+          />
+        </figure>
 
         <TrackedLink
           className={styles.outlineCta}
