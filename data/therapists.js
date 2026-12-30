@@ -361,7 +361,7 @@ const allTherapists = [
     size: null,
     specialty: '假日兼職・低調沉穩',
     images: [
-      '/images/therapist-Rex-silhouette.svg',
+      '/images/therapist-Rex-photo.svg',
     ],
   },
   {
