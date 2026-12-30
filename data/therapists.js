@@ -350,6 +350,21 @@ const allTherapists = [
     ],
   },
   {
+    id: 'rex',
+    name: 'Rex／雷克斯',
+    isNew: true,
+    status: 'paused',
+    height: 166,
+    weight: 68,
+    age: 29,
+    role: '不分',
+    size: null,
+    specialty: '假日兼職・低調沉穩',
+    images: [
+      '/images/therapist-Rex-silhouette.svg',
+    ],
+  },
+  {
     id: 'zac',
     name: 'Zac／札克',
     isPublished: false,
