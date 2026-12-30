@@ -80,12 +80,14 @@ export default async function Home() {
         <PricingSection />
         <HomepageLowerSection />
 
+        <HomeHero />
+
         <ScrollReveal as="section" style={{ '--reveal-distance': '24px' }}>
           <div
             style={{
               maxWidth: '1100px',
               margin: '0 auto',
-              padding: '80px 24px 100px',
+              padding: '64px 24px 40px',
             }}
           >
             <h2
@@ -119,7 +121,6 @@ export default async function Home() {
           </div>
         </ScrollReveal>
 
-        <HomeHero />
       </main>
       <script
         type="application/ld+json"
