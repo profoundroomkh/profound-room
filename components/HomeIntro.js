@@ -47,9 +47,9 @@ function PhotoGrid({ items }) {
 }
 
 const topThree = [
-  { rank: '02', id: 'dylan', name: 'Dylan／迪倫', image: '/images/therapist-Dylan-1.JPG', alt: '11 月接待數排名第二 Dylan／迪倫照片' },
-  { rank: '03', id: 'owen', name: 'Owen／歐文', image: '/images/therapist-Owen-1.webp', alt: '11 月接待數排名第三 Owen／歐文照片' },
-  { rank: '04', id: 'hale', name: 'Hale／海爾', image: '/images/therapist-Hale-1.JPG', alt: '11 月接待數排名第四 Hale／海爾照片' },
+  { rank: '01', id: 'owen', name: 'Owen／歐文', image: '/images/therapist-Owen-1.webp', alt: '12 月接待數排名第一 Owen／歐文照片' },
+  { rank: '02', id: 'dylan', name: 'Dylan／迪倫', image: '/images/therapist-Dylan-1.JPG', alt: '12 月接待數排名第二 Dylan／迪倫照片' },
+  { rank: '03', id: 'hale', name: 'Hale／海爾', image: '/images/therapist-Hale-1.JPG', alt: '12 月接待數排名第三 Hale／海爾照片' },
 ]
 
 export default function HomeIntro() {
@@ -82,8 +82,8 @@ export default function HomeIntro() {
 
         <div className={styles.columns}>
           <div className={styles.column}>
-            <h3><span>01 /</span> 11 月接待數排名</h3>
-            <p className={styles.columnNote}>依 11 月接待數排序 · 先看排名，再看班表 →</p>
+            <h3><span>01 /</span> 12 月接待數排名</h3>
+            <p className={styles.columnNote}>依 12 月接待數排序 · 先看排名，再看班表 →</p>
             <div className={styles.rankGrid}>
               {topThree.map((t) => (
                 <button
