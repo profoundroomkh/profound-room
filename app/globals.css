@@ -71,3 +71,51 @@ h1,h2,h3{font-family:'Noto Serif TC','Songti TC',serif}
 html {
   scroll-padding-top: 100px;
 }
+
+/* Seamless homepage: every section boundary blends into the base
+   #131313 with a gradient — no hard color-block seams or edge lines.
+   Content, order, H1 and disclosure untouched. */
+main {
+  background: #131313 !important;
+}
+
+/* Section-level hard edge lines become gradient fades instead. */
+main > section,
+main > footer,
+main > div > section {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+/* Intro (slogan + 01/02/03): soft warm pool fading to base both ends. */
+[class*="HomeIntro_section"] {
+  background: linear-gradient(180deg, #131313 0, #171310 180px, #171310 calc(100% - 180px), #131313 100%) !important;
+  border-bottom: none !important;
+}
+
+/* Lower half wrapper (reservation / location / FAQ / Journal):
+   was a flat #050505 block; now fades in from and out to the base. */
+[class*="HomepageLowerSection_lowerSection"] {
+  background: linear-gradient(180deg, #131313 0, #0c0a09 220px, #0c0a09 calc(100% - 220px), #131313 100%) !important;
+}
+
+/* Old hero block (kept for H1/SEO): same gradient treatment. */
+[class*="HomeHero_hero"] {
+  background: linear-gradient(180deg, #131313 0, #090808 200px, #090808 calc(100% - 200px), #131313 100%) !important;
+}
+
+/* Journal + footer: drop the hairline, fade from transparent to base. */
+[class*="HomepageLowerSection_journalSection"] {
+  border-top: none !important;
+  background: linear-gradient(180deg, transparent 0, rgba(19, 19, 19, 0.55) 140px) !important;
+}
+[class*="HomepageLowerSection_footer"] {
+  border-top: none !important;
+  background: linear-gradient(180deg, #131313 0, #100e0d 160px, #100e0d calc(100% - 120px), #131313 100%) !important;
+}
+
+/* Header melts into the page instead of a hard bottom line. */
+[class*="Header_header"] {
+  border-bottom: none !important;
+  background: linear-gradient(180deg, rgba(19, 19, 19, 0.97) 0, rgba(19, 19, 19, 0.9) 78%, rgba(19, 19, 19, 0) 100%) !important;
+}
