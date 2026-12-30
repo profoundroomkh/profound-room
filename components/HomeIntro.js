@@ -12,6 +12,40 @@ function openProfile(therapistId) {
   window.setTimeout(() => trigger.click(), 250)
 }
 
+const newTherapists = [
+  { badge: 'NEW', id: 'manson', name: 'Manson／曼森', image: '/images/therapist-Manson-3.webp', alt: '新師 Manson／曼森照片' },
+  { badge: 'NEW', id: 'lucian', name: 'Lucian／路西恩', image: '/images/therapist-Lucian-1.JPG', alt: '新師 Lucian／路西恩照片' },
+  { badge: 'NEW', id: 'hale', name: 'Hale／海爾', image: '/images/therapist-Hale-1.JPG', alt: '新師 Hale／海爾照片' },
+]
+
+const featuredTherapists = [
+  { id: 'milo', name: 'Milo／米洛', image: '/images/therapist-Milo-2.JPG', alt: 'Milo／米洛師傅照片' },
+  { id: 'odin', name: 'Odin／奧丁', image: '/images/therapist-Odin-20261228-1.jpg', alt: 'Odin／奧丁師傅照片' },
+  { id: 'kai', name: 'Kai／凱', image: '/images/therapist-Kai-1.JPG', alt: 'Kai／凱師傅照片' },
+]
+
+function PhotoGrid({ items }) {
+  return (
+    <div className={styles.rankGrid}>
+      {items.map((t) => (
+        <button
+          type="button"
+          key={t.id}
+          className={styles.rankCard}
+          onClick={() => openProfile(t.id)}
+          aria-label={`查看 ${t.name} 的個人資料卡`}
+        >
+          <figure className={styles.rankPhoto}>
+            <Image src={t.image} alt={t.alt} fill sizes="(max-width: 680px) 30vw, 200px" />
+            {t.badge && <span className={styles.rankBadge}>{t.badge}</span>}
+          </figure>
+          <span className={styles.rankName}>{t.name}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
 const topThree = [
   { rank: '02', id: 'dylan', name: 'Dylan／迪倫', image: '/images/therapist-Dylan-1.JPG', alt: '11 月接待數排名第二 Dylan／迪倫照片' },
   { rank: '03', id: 'owen', name: 'Owen／歐文', image: '/images/therapist-Owen-1.webp', alt: '11 月接待數排名第三 Owen／歐文照片' },
@@ -68,14 +102,16 @@ export default function HomeIntro() {
               ))}
             </div>
           </div>
-          <a className={styles.column} href="#monthly-new-therapist-title">
+          <div className={styles.column}>
             <h3><span>02 /</span> 新師上陣</h3>
-            <p className={styles.columnNote}>NEW THIS MONTH · 先認識目前新師 →</p>
-          </a>
-          <a className={styles.column} href="#all-therapists">
+            <p className={styles.columnNote}><a className={styles.columnLink} href="#monthly-new-therapist-title">NEW THIS MONTH · 先認識目前新師 →</a></p>
+            <PhotoGrid items={newTherapists} />
+          </div>
+          <div className={styles.column}>
             <h3><span>03 /</span> 找到適合你的放鬆節奏</h3>
-            <p className={styles.columnNote}>THERAPISTS · 顯示 13 位師傅 →</p>
-          </a>
+            <p className={styles.columnNote}><a className={styles.columnLink} href="#all-therapists">THERAPISTS · 顯示 13 位師傅 →</a></p>
+            <PhotoGrid items={featuredTherapists} />
+          </div>
         </div>
       </div>
     </section>

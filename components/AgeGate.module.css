@@ -1,0 +1,9 @@
+.ageGateBackdrop{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(10px)}
+.ageGate{width:min(100%,430px);padding:34px 24px 26px;border:1px solid rgba(185,151,125,.5);border-radius:22px;background:#151311;box-shadow:0 30px 100px rgba(0,0,0,.6);text-align:center}
+.ageGateMark{margin:0;color:#d8b89f;font-size:32px;font-weight:300;letter-spacing:.2em}
+.ageGateBrand{margin:5px 0 28px;color:#a68d7a;font-family:Arial,sans-serif;font-size:9px;letter-spacing:.3em}
+.ageGate h2{margin:0 0 18px;color:#f2e1d0;font-size:26px;font-weight:300}
+.ageGateCopy{margin:0 0 28px;color:#cdbbae;font-size:14px;line-height:1.9}
+.ageConfirm,.ageLeave{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;border-radius:999px;font-family:Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;transition:transform 160ms cubic-bezier(.23,1,.32,1),background 180ms cubic-bezier(.23,1,.32,1)}
+.ageConfirm{border:1px solid #b9977d;background:#b9977d;color:#080808;cursor:pointer}
+.ageLeave{min-height:42px;margin-top:10px;border:1px solid rgba(185,151,125,.5);color:#d8c2af}

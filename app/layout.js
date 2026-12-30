@@ -1,4 +1,5 @@
 import BackgroundMusic from '../components/BackgroundMusic'
+import AgeGate from '../components/AgeGate'
 import './globals.css'
 import Script from 'next/script'
 
@@ -95,6 +96,7 @@ export default function RootLayout({ children }) {
   <html lang="zh-Hant">
         <body>
       <BackgroundMusic />
+      <AgeGate />
       <div id="google_translate_element" className="googleTranslateElement" aria-hidden="true" />
       {children}
       <footer

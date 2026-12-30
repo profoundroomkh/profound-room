@@ -20,3 +20,6 @@
 .rankBadge{position:absolute;top:8px;left:8px;background:rgba(19,19,19,.85);border:1px solid #8a7557;color:#cbb493;padding:2px 8px;font-size:13px}
 .rankName{display:block;padding:10px 12px 0;font-size:15px}
 @media(min-width:900px){.columns{grid-template-columns:1.4fr 1fr 1fr}.column{border-bottom:none;border-left:1px solid #37332b;padding:28px 24px}.column:first-child{border-left:none;padding-left:4px}}
+.columnLink{color:#918d85;text-decoration:none}
+.columnLink:hover{color:#cbb493}
+@media(min-width:900px){.columns{grid-template-columns:1fr 1fr 1fr}.rankGrid{gap:10px}.rankName{font-size:13px;padding:8px 8px 0}}
