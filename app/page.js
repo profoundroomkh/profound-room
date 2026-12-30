@@ -1,6 +1,5 @@
 import Header from '../components/Header'
 import HomeHero from '../components/HomeHero'
-import HomePromotion from '../components/HomePromotion'
 import HomeIntro from '../components/HomeIntro'
 import NewYearFireworks from '../components/NewYearFireworks'
 import ScrollReveal from '../components/ScrollReveal'
@@ -77,7 +76,6 @@ export default async function Home() {
       >
         <NewYearFireworks />
         <HomeIntro />
-        <HomePromotion />
         <TherapistDirectory initialScheduleFeed={initialScheduleFeed} />
         <PricingSection />
         <HomepageLowerSection />
