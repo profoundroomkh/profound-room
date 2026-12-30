@@ -97,6 +97,17 @@ export default function RootLayout({ children }) {
       <BackgroundMusic />
       <div id="google_translate_element" className="googleTranslateElement" aria-hidden="true" />
       {children}
+      <footer
+        style={{
+          padding: '18px 16px 28px',
+          textAlign: 'center',
+          fontSize: '11px',
+          letterSpacing: '0.04em',
+          color: 'rgba(213, 185, 148, 0.55)',
+        }}
+      >
+        營業人：高雄市程境工作室｜統一編號：61206681｜本店免用統一發票
+      </footer>
       <Script id="google-translate-init" strategy="afterInteractive">
         {`
           window.googleTranslateElementInit = function () {
