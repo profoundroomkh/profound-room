@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 body {
-  background: black;
-  color: white;
+  background: #131313;
+  color: #e8dfd2;
   margin: 0;
   font-family: Arial, sans-serif;
   top: 0 !important;
@@ -62,3 +62,7 @@ body {
     will-change: auto;
   }
 }
+
+/* New homepage v5 palette */
+main{background:#131313 !important;color:#e8dfd2}
+h1,h2,h3{font-family:'Noto Serif TC','Songti TC',serif}

@@ -1,6 +1,7 @@
 import Header from '../components/Header'
 import HomeHero from '../components/HomeHero'
 import HomePromotion from '../components/HomePromotion'
+import HomeIntro from '../components/HomeIntro'
 import NewYearFireworks from '../components/NewYearFireworks'
 import ScrollReveal from '../components/ScrollReveal'
 import TherapistDirectory from '../components/TherapistDirectory'
@@ -68,13 +69,14 @@ export default async function Home() {
       <main
         id="main"
         style={{
-          backgroundColor: '#050505',
-          color: '#f2e1d0',
+          backgroundColor: '#131313',
+          color: '#e8dfd2',
           minHeight: '100vh',
           fontFamily: 'serif',
         }}
       >
         <NewYearFireworks />
+        <HomeIntro />
         <HomePromotion />
         <TherapistDirectory initialScheduleFeed={initialScheduleFeed} />
         <PricingSection />
@@ -93,7 +95,7 @@ export default async function Home() {
                 fontSize: '36px',
                 fontWeight: 300,
                 marginBottom: '24px',
-                color: '#f2e1d0',
+                color: '#e8dfd2',
               }}
             >
               高雄 Gay SPA 與男士按摩服務

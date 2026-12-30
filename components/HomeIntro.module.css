@@ -1,0 +1,22 @@
+.section{background:#131313;color:#e8dfd2;border-bottom:1px solid #37332b}
+.container{max-width:1100px;margin:0 auto;padding:72px 24px 56px}
+.eyebrow{color:#a08b72;letter-spacing:.35em;font-size:12px;margin:0 0 28px}
+.title{font-family:'Noto Serif TC','Songti TC',serif;font-size:clamp(38px,7vw,64px);font-weight:500;line-height:1.35;margin:0;color:#e8dfd2}
+.english{font-family:Georgia,serif;color:#b09a7a;letter-spacing:.18em;font-size:clamp(22px,4.5vw,38px);margin:18px 0 32px}
+.intro{color:#c7c4be;line-height:2;font-size:16px;max-width:640px;margin:0 0 36px}
+.actions{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:44px}
+.primary{background:#1c1a17;border:1px solid #8a7557;color:#cbb493;padding:14px 26px;text-decoration:none;letter-spacing:.08em;font-size:14px}
+.secondary{color:#e8dfd2;text-decoration:none;border-bottom:1px solid #8a7557;padding-bottom:4px;font-size:14px;letter-spacing:.08em}
+.info{color:#918d85;line-height:1.9;font-size:14px;border-top:1px solid #37332b;padding-top:24px;margin:0 0 48px}
+.columns{display:grid;gap:0;border-top:1px solid #37332b}
+.column{display:block;padding:28px 4px;border-bottom:1px solid #37332b;color:#e8dfd2;text-decoration:none}
+.column h3{font-family:'Noto Serif TC','Songti TC',serif;font-weight:500;font-size:22px;margin:0 0 10px}
+.column h3 span{color:#b09a7a}
+.columnNote{color:#918d85;font-size:14px;margin:0}
+.rankGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.rankCard{background:#171613;border:1px solid #37332b;padding:0 0 12px;cursor:pointer;color:#e8dfd2;text-align:left}
+.rankPhoto{position:relative;aspect-ratio:3/4;margin:0;overflow:hidden}
+.rankPhoto img{object-fit:cover}
+.rankBadge{position:absolute;top:8px;left:8px;background:rgba(19,19,19,.85);border:1px solid #8a7557;color:#cbb493;padding:2px 8px;font-size:13px}
+.rankName{display:block;padding:10px 12px 0;font-size:15px}
+@media(min-width:900px){.columns{grid-template-columns:1.4fr 1fr 1fr}.column{border-bottom:none;border-left:1px solid #37332b;padding:28px 24px}.column:first-child{border-left:none;padding-left:4px}}
