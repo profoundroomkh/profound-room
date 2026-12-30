@@ -91,6 +91,14 @@
   transform: scale(1.035);
 }
 
+/* Manson and Hale portrait photos: contain left a black band above
+   them in this tall frame. Cover fills the card; top alignment keeps
+   heads intact when the wider desktop frame crops vertically. */
+.imageFill {
+  object-fit: cover;
+  object-position: center top;
+}
+
 /* Lucian's first photo is square with the subject in the lower half;
    contain + bottom alignment left a black band above it in this tall
    frame. Cover and zoom toward the subject so the photo fills the card. */
