@@ -3,8 +3,15 @@
 import { useEffect, useRef } from 'react'
 import styles from './NewYearFireworks.module.css'
 
-// 跨年限定（12/31 上線、1/2 還原時整段移除本元件與 page.js 的引用即可）
-// 深藍夜空 + 古金煙火，維持深寓深棕古金質感；canvas 動畫、不擋點擊。
+// 跨年限定（1/1 換新年版、1/7 還原時移除本元件與 page.js 的引用即可）
+// 深藍夜空 + 多朵古金煙火綻放環繞文字，照預覽圖排版；canvas 動畫、不擋點擊。
+const BURSTS = [
+  { x: 0.2, y: 0.27, r: 0.17, color: '#e8c98a' },
+  { x: 0.5, y: 0.24, r: 0.12, color: '#e6b8a2' },
+  { x: 0.8, y: 0.23, r: 0.18, color: '#d4af6e' },
+  { x: 0.09, y: 0.5, r: 0.11, color: '#9fb8c8' },
+  { x: 0.92, y: 0.48, r: 0.12, color: '#f2e1d0' },
+]
 const COLORS = ['#e8c98a', '#d4af6e', '#f2e1d0', '#c9a86a', '#e6b8a2', '#9fb8c8']
 
 export default function NewYearFireworks() {
@@ -17,98 +24,132 @@ export default function NewYearFireworks() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let raf = 0
     let particles = []
-    let rockets = []
-    let lastLaunch = 0
+    let flashes = []
+    let stars = []
+    let lastBurst = 0
     let running = true
+    let started = false
+
+    const size = () => {
+      const rect = canvas.getBoundingClientRect()
+      return { w: rect.width, h: rect.height }
+    }
+
+    const makeStars = () => {
+      const { w, h } = size()
+      stars = Array.from({ length: 90 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 0.6 + Math.random() * 1.3,
+        a: 0.25 + Math.random() * 0.65,
+      }))
+    }
 
     const resize = () => {
-      const rect = canvas.getBoundingClientRect()
+      const { w, h } = size()
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      canvas.width = Math.round(rect.width * dpr)
-      canvas.height = Math.round(rect.height * dpr)
+      canvas.width = Math.round(w * dpr)
+      canvas.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      makeStars()
     }
     resize()
     window.addEventListener('resize', resize)
 
-    const burst = (x, y) => {
-      const color = COLORS[Math.floor(Math.random() * COLORS.length)]
-      const count = 46 + Math.floor(Math.random() * 30)
+    // 一朵煙火：放射線條 + 圓點頭，半徑照預覽圖（約寬度的 1/6）
+    const burst = (cx, cy, radius, color, age = 0) => {
+      const count = 64
       for (let i = 0; i < count; i += 1) {
-        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.12
-        const speed = 1.1 + Math.random() * 2.6
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.08
+        const dist = radius * (0.55 + Math.random() * 0.45)
         particles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 1,
-          decay: 0.008 + Math.random() * 0.01,
-          color: Math.random() < 0.75 ? color : COLORS[Math.floor(Math.random() * COLORS.length)],
-          size: 1 + Math.random() * 1.8,
+          cx, cy, angle, dist,
+          age,
+          life: 150 + Math.random() * 50,
+          color: Math.random() < 0.82 ? color : COLORS[Math.floor(Math.random() * COLORS.length)],
+          size: 1.1 + Math.random() * 1.5,
         })
       }
+      flashes.push({ x: cx, y: cy, age, color })
     }
 
-    const launch = (w, h) => {
-      rockets.push({
-        x: w * (0.12 + Math.random() * 0.76),
-        y: h,
-        vy: -(h * 0.011 + Math.random() * 2),
-        targetY: h * (0.16 + Math.random() * 0.42),
-      })
+    const seed = () => {
+      const { w, h } = size()
+      BURSTS.forEach((b, i) => burst(w * b.x, h * b.y, w * b.r, b.color, 26 + i * 7))
     }
 
-    const drawStatic = () => {
-      const rect = canvas.getBoundingClientRect()
-      ctx.clearRect(0, 0, rect.width, rect.height)
-      burst(rect.width * 0.28, rect.height * 0.34)
-      burst(rect.width * 0.74, rect.height * 0.26)
-      particles.forEach((p) => {
-        ctx.globalAlpha = 0.85
-        ctx.fillStyle = p.color
+    const draw = () => {
+      const { w, h } = size()
+      ctx.clearRect(0, 0, w, h)
+      stars.forEach((s) => {
+        ctx.globalAlpha = s.a
+        ctx.fillStyle = '#e8dcc8'
         ctx.beginPath()
-        ctx.arc(p.x + p.vx * 22, p.y + p.vy * 22 + 12, p.size, 0, Math.PI * 2)
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
         ctx.fill()
       })
+      flashes = flashes.filter((f) => {
+        f.age += 1
+        if (f.age > 70) return false
+        ctx.globalAlpha = Math.max(0, 0.95 - f.age / 70)
+        ctx.fillStyle = '#fff6e0'
+        ctx.beginPath()
+        ctx.arc(f.x, f.y, 3.2, 0, Math.PI * 2)
+        ctx.fill()
+        return true
+      })
+      particles = particles.filter((p) => {
+        p.age += 1
+        if (p.age > p.life) return false
+        const t = p.age / p.life
+        const ease = 1 - (1 - Math.min(p.age / 46, 1)) ** 3
+        const d = p.dist * ease
+        const drop = t * t * 26
+        const x = p.cx + Math.cos(p.angle) * d
+        const y = p.cy + Math.sin(p.angle) * d + drop
+        const tail = Math.max(0, d - 15 * (1 - t * 0.55))
+        const tx = p.cx + Math.cos(p.angle) * tail
+        const ty = p.cy + Math.sin(p.angle) * tail + drop * 0.92
+        const alpha = p.age < 8 ? p.age / 8 : Math.max(0, 1 - (t - 0.35) / 0.65)
+        ctx.globalAlpha = alpha * 0.9
+        ctx.strokeStyle = p.color
+        ctx.lineWidth = 1.15
+        ctx.beginPath()
+        ctx.moveTo(tx, ty)
+        ctx.lineTo(x, y)
+        ctx.stroke()
+        ctx.globalAlpha = alpha
+        ctx.fillStyle = p.color
+        ctx.beginPath()
+        ctx.arc(x, y, p.size, 0, Math.PI * 2)
+        ctx.fill()
+        return true
+      })
       ctx.globalAlpha = 1
-      particles = []
     }
 
     if (reduced) {
-      drawStatic()
+      seed()
+      for (let i = 0; i < 34; i += 1) draw()
       return () => window.removeEventListener('resize', resize)
     }
 
     const tick = (t) => {
       if (!running) return
-      const rect = canvas.getBoundingClientRect()
-      const { width: w, height: h } = rect
-      ctx.clearRect(0, 0, w, h)
-      if (t - lastLaunch > 620 + Math.random() * 500 && rockets.length < 3) {
-        launch(w, h)
-        lastLaunch = t
+      if (!started) { seed(); started = true; lastBurst = t }
+      // 持續在上半與兩側補新煙火，畫面隨時多朵綻放
+      if (t - lastBurst > 780) {
+        const { w, h } = size()
+        const zone = BURSTS[Math.floor(Math.random() * BURSTS.length)]
+        burst(
+          w * Math.min(0.95, Math.max(0.05, zone.x + (Math.random() - 0.5) * 0.16)),
+          h * Math.min(0.56, Math.max(0.14, zone.y + (Math.random() - 0.5) * 0.14)),
+          w * (0.1 + Math.random() * 0.08),
+          COLORS[Math.floor(Math.random() * COLORS.length)],
+        )
+        lastBurst = t
       }
-      rockets = rockets.filter((r) => {
-        r.y += r.vy
-        ctx.globalAlpha = 0.9
-        ctx.fillStyle = '#e8c98a'
-        ctx.beginPath()
-        ctx.arc(r.x, r.y, 1.8, 0, Math.PI * 2)
-        ctx.fill()
-        if (r.y <= r.targetY) { burst(r.x, r.y); return false }
-        return true
-      })
-      particles = particles.filter((p) => {
-        p.x += p.vx; p.y += p.vy; p.vy += 0.028; p.vx *= 0.985; p.life -= p.decay
-        if (p.life <= 0) return false
-        ctx.globalAlpha = Math.max(p.life, 0)
-        ctx.fillStyle = p.color
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
-        ctx.fill()
-        return true
-      })
-      ctx.globalAlpha = 1
+      draw()
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
@@ -135,6 +176,7 @@ export default function NewYearFireworks() {
         <p className={styles.eyebrow}>HAPPY NEW YEAR · 2027</p>
         <h2 className={styles.title}>新年快樂</h2>
         <p className={styles.sub}>跨年夜，陪你好好放鬆迎新年</p>
+        <div className={styles.divider} aria-hidden="true"><span /></div>
       </div>
     </section>
   )

@@ -2,10 +2,11 @@
   position: relative;
   overflow: hidden;
   text-align: center;
-  padding: 64px 24px 58px;
+  /* 上半留給煙火綻放，文字落在下半，照預覽圖比例 */
+  padding: clamp(150px, 42vw, 210px) 20px 46px;
   background:
-    radial-gradient(ellipse 90% 70% at 50% 110%, rgba(212, 175, 110, 0.16), transparent 60%),
-    linear-gradient(180deg, #0a1226 0%, #0d1526 42%, #171008 82%, #050505 100%);
+    radial-gradient(ellipse 90% 60% at 50% 108%, rgba(212, 175, 110, 0.18), transparent 60%),
+    linear-gradient(180deg, #0a1226 0%, #0d1526 38%, #171008 80%, #050505 100%);
   border-bottom: 1px solid rgba(212, 175, 110, 0.28);
 }
 
@@ -24,7 +25,7 @@
 }
 
 .eyebrow {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-size: 12px;
   letter-spacing: 0.42em;
   text-indent: 0.42em;
@@ -33,17 +34,37 @@
 
 .title {
   margin: 0;
-  font-size: clamp(44px, 11vw, 72px);
+  font-size: clamp(46px, 12vw, 76px);
   font-weight: 300;
-  letter-spacing: 0.28em;
-  text-indent: 0.28em;
+  line-height: 1.15;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
   color: #f2e1d0;
-  text-shadow: 0 0 28px rgba(232, 201, 138, 0.45), 0 2px 18px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 0 28px rgba(232, 201, 138, 0.45), 0 2px 18px rgba(0, 0, 0, 0.65);
 }
 
 .sub {
-  margin: 18px 0 0;
+  margin: 16px 0 0;
   font-size: 15px;
-  letter-spacing: 0.18em;
-  color: #c9b8aa;
+  letter-spacing: 0.14em;
+  color: #d8c6b4;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 20px auto 0;
+  width: 180px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 110, 0.85), transparent);
+}
+
+.divider span {
+  width: 7px;
+  height: 7px;
+  background: #d4af6e;
+  transform: rotate(45deg);
+  flex: none;
 }
