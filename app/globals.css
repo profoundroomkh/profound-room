@@ -66,3 +66,8 @@ body {
 /* New homepage v5 palette */
 main{background:#131313 !important;color:#e8dfd2}
 h1,h2,h3{font-family:'Noto Serif TC','Songti TC',serif}
+
+/* Anchor jumps (01/02/03 columns, pricing) must clear the fixed header. */
+html {
+  scroll-padding-top: 100px;
+}
