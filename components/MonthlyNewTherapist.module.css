@@ -91,6 +91,20 @@
   transform: scale(1.035);
 }
 
+/* Lucian's first photo is square with the subject in the lower half;
+   contain + bottom alignment left a black band above it in this tall
+   frame. Cover and zoom toward the subject so the photo fills the card. */
+.imageLucian {
+  object-fit: cover;
+  object-position: center bottom;
+  transform: scale(1.35);
+  transform-origin: 50% 100%;
+}
+
+.imageButton:hover .imageLucian {
+  transform: scale(1.38);
+}
+
 .imageShade {
   position: absolute;
   inset: 0;

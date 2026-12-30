@@ -92,7 +92,7 @@ export default function MonthlyNewTherapist({ anchorId = 'therapists', scheduleW
               fill
               priority={activeIndex === 0}
               sizes="(max-width: 700px) 34vw, 180px"
-              className={styles.image}
+              className={`${styles.image} ${therapist.id === 'lucian' ? styles.imageLucian : ''}`}
             />
             <span className={styles.imageShade} />
             <span className={styles.photoNameLabel} aria-hidden="true">{therapist.name}</span>
