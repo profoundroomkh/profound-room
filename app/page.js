@@ -5,7 +5,7 @@ import NewYearFireworks from '../components/NewYearFireworks'
 import ScrollReveal from '../components/ScrollReveal'
 import TherapistDirectory from '../components/TherapistDirectory'
 import HomepageLowerSection from '../components/HomepageLowerSection'
-import { homepageFaqs } from '../components/HomepageLowerSection'
+import { homepageFaqs, HomepageFooter } from '../components/HomepageLowerSection'
 import PricingSection from '../components/PricingSection'
 import { loadBookingSchedule } from '../lib/bookingSchedule'
 
@@ -80,14 +80,12 @@ export default async function Home() {
         <PricingSection />
         <HomepageLowerSection />
 
-        <HomeHero />
-
         <ScrollReveal as="section" style={{ '--reveal-distance': '24px' }}>
           <div
             style={{
               maxWidth: '1100px',
               margin: '0 auto',
-              padding: '64px 24px 40px',
+              padding: '80px 24px 100px',
             }}
           >
             <h2
@@ -121,6 +119,9 @@ export default async function Home() {
           </div>
         </ScrollReveal>
 
+        <HomeHero />
+
+        <HomepageFooter />
       </main>
       <script
         type="application/ld+json"

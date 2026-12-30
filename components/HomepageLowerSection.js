@@ -272,6 +272,13 @@ export default function HomepageLowerSection() {
         </TrackedLink>
       </ScrollReveal>
 
+    </div>
+  )
+}
+
+export function HomepageFooter() {
+  return (
+    <div className={styles.lowerSection}>
       <ScrollReveal
         as="footer"
         className={styles.footer}
