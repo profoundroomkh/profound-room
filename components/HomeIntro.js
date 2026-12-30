@@ -56,7 +56,7 @@ export default function HomeIntro() {
   return (
     <section className={styles.section} aria-labelledby="home-intro-title">
       <div className={styles.container}>
-        <p className={styles.eyebrow}>01 / PRIVATE SANCTUARY · ADULTS ONLY 18+</p>
+        <p className={styles.eyebrow}>01 / 高雄 GAY SPA · PRIVATE SANCTUARY · ADULTS ONLY 18+</p>
         <h2 id="home-intro-title" className={styles.title}>
           在幽微靜謐中，<br />尋回最深處的放鬆。
         </h2>
