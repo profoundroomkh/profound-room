@@ -1,6 +1,4 @@
-import Image from 'next/image'
 import Header from '../../components/Header'
-import BookingTemplate from '../../components/BookingTemplate'
 import TrackedLink from '../../components/TrackedLink'
 import styles from './reservation.module.css'
 
@@ -89,21 +87,6 @@ export default function ReservationPage() {
             </div>
           </section>
 
-          <section className={styles.section} aria-label="預約格式">
-            <BookingTemplate />
-          </section>
-
-          <div className={styles.policyVisual}>
-            <Image
-              src="/images/booking-benefits-guide.png"
-              alt="深寓優惠使用須知圖解"
-              width={1856}
-              height={910}
-              sizes="(max-width: 720px) 100vw, 560px"
-            />
-            <p>優惠使用須知；詳細適用方式請洽官方 LINE。</p>
-          </div>
-
           <section className={styles.section} aria-labelledby="appointment-only-title">
             <h2 className={styles.sectionHeading} id="appointment-only-title">
               預約前請先知道
@@ -160,7 +143,7 @@ export default function ReservationPage() {
           </div>
 
           <p className={styles.footerNote}>
-            Adults Only｜18+　·　優惠與課程內容依官網公告及預約時確認為準。
+            Adults Only｜18+　·　課程內容依官網公告及預約時確認為準。
           </p>
         </div>
       </main>
