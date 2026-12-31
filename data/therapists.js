@@ -67,7 +67,7 @@ const allTherapists = [
     age: 28,
     role: '未提供',
     size: '未提供',
-    specialty: '健美直男・高尺度',
+    specialty: '健美直男・高尺度・不提供臉照',
     images: [
       '/images/therapist-Max-cutout.webp',
       '/images/therapist-Max-2.JPG',
