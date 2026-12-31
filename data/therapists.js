@@ -365,6 +365,22 @@ const allTherapists = [
     ],
   },
   {
+    id: 'han',
+    name: 'Han／韓',
+    category: 'straight',
+    isNew: true,
+    status: 'paused',
+    height: 175,
+    weight: 78,
+    age: 26,
+    role: '未提供',
+    size: null,
+    specialty: '體健直男・精雕線條・筋膜深層放鬆・青春鮮肉',
+    images: [
+      '/images/therapist-Han-photo.svg',
+    ],
+  },
+  {
     id: 'zac',
     name: 'Zac／札克',
     isPublished: false,
