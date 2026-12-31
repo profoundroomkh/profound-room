@@ -38,6 +38,7 @@ const homepageServiceSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: 'PROFOUND ROOM 深寓',
+  alternateName: ['深遇', '深玉', '深裕', '申寓', '伸寓', '深慾', '深寓SPA', '深寓按摩'],
   url: 'https://profoundroom.com/',
   description:
     '高雄預約制同志按摩 Gay SPA、男士按摩、直男按摩與男士放鬆服務。',

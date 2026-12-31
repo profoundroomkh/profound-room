@@ -54,6 +54,10 @@ export const homepageFaqs = [
     question: '取消或改期預約要怎麼辦？',
     answer: '如需取消或改期，請儘早透過官方 LINE 聯繫客服；若遇突發疾病、交通事故或其他重大緊急狀況，也請主動告知，以便協助安排。',
   },
+  {
+    question: '深寓怎麼寫？',
+    answer: '深寓（PROFOUND ROOM），常有人打成深遇、深玉、深裕、申寓，都是同一家高雄預約制男士按摩。',
+  },
 ]
 
 const journalItems = [
