@@ -375,7 +375,7 @@ const allTherapists = [
     age: 26,
     role: '不提供',
     size: '不提供',
-    specialty: '體健直男・精雕線條・筋膜深層放鬆・青春鮮肉',
+    specialty: '體健直男・精雕線條・筋膜深層放鬆・青春鮮肉｜僅提供指壓、機能保養（無油推、無體推）',
     images: [
       '/images/therapist-Han-photo.svg',
     ],
