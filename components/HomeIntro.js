@@ -13,9 +13,8 @@ function openProfile(therapistId) {
 }
 
 const newTherapists = [
-  { badge: 'NEW', id: 'manson', name: 'Manson／曼森', image: '/images/therapist-Manson-3.webp', alt: '新師 Manson／曼森照片' },
-  { badge: 'NEW', id: 'lucian', name: 'Lucian／路西恩', image: '/images/therapist-Lucian-1.JPG', pos: 'center 88%', alt: '新師 Lucian／路西恩照片' },
-  { badge: 'NEW', id: 'hale', name: 'Hale／海爾', image: '/images/therapist-Hale-1.JPG', alt: '新師 Hale／海爾照片' },
+  { badge: 'NEW', id: 'ian', name: 'Ian／伊恩', image: '/images/therapist-Ian-photo.svg', alt: '新師 Ian／伊恩照片' },
+  { badge: 'NEW', id: 'rex', name: 'Rex／雷克斯', image: '/images/therapist-Rex-photo.svg', alt: '新師 Rex／雷克斯照片' },
 ]
 
 const featuredTherapists = [

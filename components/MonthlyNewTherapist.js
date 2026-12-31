@@ -41,7 +41,10 @@ export default function MonthlyNewTherapist({ anchorId = 'therapists', scheduleW
   const currentDateKey = useTaiwanDateKey()
   const dateKey = providedDateKey || currentDateKey
   const featuredTherapists = useMemo(
-    () => getTherapistsWithPublicSchedule(therapists, scheduleWindow, dateKey).filter((therapist) => therapist.isNew),
+    () =>
+      getTherapistsWithPublicSchedule(therapists, scheduleWindow, dateKey)
+        .filter((therapist) => therapist.isNew)
+        .sort((a, b) => ['ian', 'rex'].indexOf(a.id) - ['ian', 'rex'].indexOf(b.id)),
     [dateKey, scheduleWindow],
   )
   const [activeIndex, setActiveIndex] = useState(0)
