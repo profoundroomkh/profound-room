@@ -373,8 +373,8 @@ const allTherapists = [
     height: 175,
     weight: 78,
     age: 26,
-    role: '未提供',
-    size: null,
+    role: '不提供',
+    size: '不提供',
     specialty: '體健直男・精雕線條・筋膜深層放鬆・青春鮮肉',
     images: [
       '/images/therapist-Han-photo.svg',
