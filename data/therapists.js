@@ -365,8 +365,8 @@ const allTherapists = [
     ],
   },
   {
-    id: 'han',
-    name: 'Han／韓',
+    id: 'ian',
+    name: 'Ian／伊恩',
     category: 'straight',
     isNew: true,
     status: 'paused',
@@ -377,7 +377,7 @@ const allTherapists = [
     size: '不提供',
     specialty: '體健直男・精雕線條・筋膜深層放鬆・青春鮮肉｜僅提供指壓、機能保養（無油推、無體推）',
     images: [
-      '/images/therapist-Han-photo.svg',
+      '/images/therapist-Ian-photo.svg',
     ],
   },
   {
