@@ -367,6 +367,7 @@ const allTherapists = [
   {
     id: 'ian',
     name: 'Ian／伊恩',
+    isExclusive: true,
     category: 'straight',
     isNew: true,
     status: 'paused',
