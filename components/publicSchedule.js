@@ -27,13 +27,15 @@ export function getTherapistsWithPublicSchedule(profiles, scheduleWindow, dateKe
   return profiles.map((profile) => {
     const row = rowById.get(profile.id)
     const time = dayIndex >= 0 ? row?.times[dayIndex] : undefined
-    const isSchedulePending = !scheduleWindow || !row || dayIndex < 0 || time === PENDING_UPDATE_LABEL
-    const isFullyBooked = time === FULLY_BOOKED_LABEL
-      || (typeof time === 'string' && (time.includes('預約滿') || time.includes('已滿')))
-    const isScheduledToday = !isSchedulePending && time !== '—' && !isFullyBooked
     const hasWeeklySchedule = Boolean(row && row.times
       .slice(firstDayIndex, firstDayIndex + 7)
       .some((shift) => shift !== '—' && shift !== PENDING_UPDATE_LABEL))
+    // Ian 每週更新班表：本週已有可約時段就開放提前預約，不顯示班表確認中。
+    const isSchedulePending = (!scheduleWindow || !row || dayIndex < 0 || time === PENDING_UPDATE_LABEL)
+      && !(profile.id === 'ian' && hasWeeklySchedule)
+    const isFullyBooked = time === FULLY_BOOKED_LABEL
+      || (typeof time === 'string' && (time.includes('預約滿') || time.includes('已滿')))
+    const isScheduledToday = !isSchedulePending && time !== '—' && time !== PENDING_UPDATE_LABEL && !isFullyBooked
 
     return {
       ...profile,
