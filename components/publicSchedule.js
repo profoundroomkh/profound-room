@@ -10,10 +10,13 @@ export function createPublicScheduleWindow(feed) {
   return {
     days: feed.days,
     rows: feed.rows.map((row) => {
+      // Ian 在預約系統的 id 是 han，官網 profile id 是 ian。
+      const id = row.id === 'han' ? 'ian' : row.id
       return {
         ...row,
-        tag: row.id === 'kai' ? row.tag || kaiBookingTag : row.tag,
-        profileAvailable: profileIds.has(row.id),
+        id,
+        tag: id === 'kai' ? row.tag || kaiBookingTag : row.tag,
+        profileAvailable: profileIds.has(id),
       }
     }),
   }
